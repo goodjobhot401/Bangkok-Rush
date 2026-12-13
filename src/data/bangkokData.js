@@ -208,256 +208,117 @@ export const hotelInfo = {
   ]
 };
 
-// 一、大型連鎖按摩與頂級 SPA
-export const spaList = [
-  {
-    id: 'spa-1',
-    number: 1,
-    category: 'spa',
-    name: 'divana nurture spa',
-    shortName: 'divana nurture spa',
-    area: 'Sukhumvit 11',
-    transportMode: 'walk',
-    distanceBadge: '🚶 步行 3～5 分鐘',
-    distanceDetail: '位於 Sukhumvit 11 巷內，步行約 3～5 分鐘即達。',
-    highlight: '曼谷極具代表性的頂級連鎖 SPA，結合泰式傳統草藥與現代芳香療法，環境幽靜如城市綠洲，獨立包廂隱私度極高。',
-    noteLabel: '預約建議',
-    noteText: '省去塞車與叫車時間，極受遊客歡迎，強烈建議出發前透過官網線上預約。',
-    tags: ['頂級花園 SPA', '獨立包廂', '下樓即達', '必先預約'],
-    image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80',
-    fallbackImage: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80',
-    gallery: [
-      'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1000&q=80'
-    ],
-    websiteUrl: 'https://www.divanawellness.com/',
-    websiteLabel: 'Divana 官方網站',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Divana+Nurture+Spa+Sukhumvit+11+Bangkok',
-    grabSearch: 'Divana Nurture Spa Sukhumvit 11'
-  },
-  {
-    id: 'spa-2',
-    number: 2,
-    category: 'spa',
-    name: "Let's Relax Spa - Terminal 21 Asok",
-    shortName: "Let's Relax (Terminal 21)",
-    area: 'Asok 商圈',
-    transportMode: 'both',
-    distanceBadge: '🚶 步行 15 分 / 🚕 車程 5～8 分',
-    distanceDetail: '位於 Asok 商圈 Terminal 21 百貨內，步行約 15 分鐘或搭乘 Grab 約 5～8 分鐘。',
-    highlight: '標準化高品質連鎖品牌，裝潢現代明亮，療程結束後免費提供招牌芒果糯米飯。',
-    noteLabel: '人氣項目',
-    noteText: '泰式古法按摩、四手按摩、熱石精油 SPA。',
-    tags: ['芒果糯米飯', '百貨內冷氣涼', '四手按摩', '熱石精油'],
-    image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=80',
-    fallbackImage: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=80',
-    gallery: [
-      'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=1000&q=80'
-    ],
-    websiteUrl: 'https://letsrelaxspa.com/branch/bangkok-terminal-21/',
-    websiteLabel: "Let's Relax 官網",
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lets+Relax+Spa+Terminal+21+Asok+Bangkok',
-    grabSearch: "Let's Relax Spa Terminal 21"
-  },
-  {
-    id: 'spa-3',
-    number: 3,
-    category: 'spa',
-    name: 'Health Land Asoke',
-    shortName: 'Health Land Asoke',
-    area: 'Asok',
-    transportMode: 'both',
-    distanceBadge: '🚶 步行 15～18 分 / 🚕 車程 6 分',
-    distanceDetail: '距離飯店步行約 15～18 分鐘，或搭車約 6 分鐘。',
-    highlight: '曼谷規模最大、高 CP 值的老牌大型連鎖按摩館，獨棟氣派建築，兩小時傳統泰式按摩價格實惠。',
-    noteLabel: '注意事項',
-    noteText: '營業至午夜 12 點，適合晚餐後的夜間放鬆行程，尖峰時段建議先預約。',
-    tags: ['超高 CP 值', '獨棟宮廷風', '營業至午夜 12 點', '2小時泰式按摩'],
-    image: 'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1000&q=80',
-    fallbackImage: 'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1000&q=80',
-    gallery: [
-      'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=80'
-    ],
-    websiteUrl: 'https://www.healthlandspa.com/en/location/bangkok/asoke',
-    websiteLabel: 'Health Land 官網',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Health+Land+Asoke+Bangkok',
-    grabSearch: 'Health Land Asoke'
-  },
-  {
-    id: 'spa-4',
-    number: 4,
-    category: 'spa',
-    name: "Let's Relax Spa - Sukhumvit 31",
-    shortName: "Let's Relax (Sukhumvit 31)",
-    area: 'Sukhumvit 31',
-    transportMode: 'ride',
-    distanceBadge: '🚕 搭車約 10 分鐘',
-    distanceDetail: '位於 Phrom Phong 與 Asok 之間的獨立街邊店，搭車約 10 分鐘。',
-    highlight: '相較於百貨門市，人潮較為單純、環境更顯靜謐。當 Terminal 21 分店預約額滿時，是極佳的替代方案。',
-    noteLabel: '行程攻略',
-    noteText: '獨立街邊門市氛圍清幽，預約成功率較高，按完同樣享有招牌芒果糯米飯。',
-    tags: ['獨立街邊店', '環境靜謐', 'T21 額滿首選備案'],
-    image: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1000&q=80',
-    fallbackImage: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1000&q=80',
-    gallery: [
-      'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1000&q=80'
-    ],
-    websiteUrl: 'https://letsrelaxspa.com/branch/bangkok-sukhumvit-31/',
-    websiteLabel: "Let's Relax 官網",
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lets+Relax+Spa+Sukhumvit+31+Bangkok',
-    grabSearch: "Let's Relax Spa Sukhumvit 31"
-  },
-  {
-    id: 'spa-5',
-    number: 5,
-    category: 'spa',
-    name: "Let's Relax Spa - Ploenchit Grande Centre Point",
-    shortName: "Let's Relax (Ploenchit 30F)",
-    area: 'Ploenchit (30–31F)',
-    transportMode: 'ride',
-    distanceBadge: '🚕 搭車約 10～12 分鐘',
-    distanceDetail: '位於 Ploenchit 區五星級飯店高樓層（30 及 31 樓），搭車約 10～12 分鐘。',
-    highlight: '擁有高空景觀視野與奢華典雅裝潢，極為安靜且具隱密性，推薦芳療精油按摩與草藥球熱敷，適合重訓後的深層舒緩。',
-    noteLabel: '推薦亮點',
-    noteText: '30–31 樓高空視野 + 五星級飯店規格，推薦芳療精油與草藥球熱敷。',
-    tags: ['30樓高空景觀', '五星飯店規格', '草藥球熱敷', '重訓深層舒緩'],
-    image: 'https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=1000&q=80',
-    fallbackImage: 'https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=1000&q=80',
-    gallery: [
-      'https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=80'
-    ],
-    websiteUrl: 'https://letsrelaxspa.com/branch/bangkok-ploenchit-grande-centre-point/',
-    websiteLabel: "Let's Relax 官網",
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lets+Relax+Spa+Grande+Centre+Point+Ploenchit+Bangkok',
-    grabSearch: 'Grande Centre Point Ploenchit'
-  },
-  {
-    id: 'spa-6',
-    number: 6,
-    category: 'spa',
-    name: "Let's Relax Spa Sukhumvit 39",
-    shortName: "Let's Relax (Sukhumvit 39)",
-    area: 'Phrom Phong',
-    transportMode: 'ride',
-    distanceBadge: '🚕 搭車約 12～15 分鐘',
-    distanceDetail: '位於日韓僑民聚集的 Phrom Phong 區，搭車約 12～15 分鐘。',
-    highlight: '設計融入當代泰式美學，鄰近 EmQuartier 與 EmSphere 商圈，方便串聯購物與咖啡廳行程。',
-    noteLabel: '順遊建議',
-    noteText: '可與 EmSphere / EmQuartier 百貨逛街或紅大哥水門雞飯行程完美串聯。',
-    tags: ['當代泰式美學', 'Phrom Phong 商圈', '串聯 EmSphere'],
-    image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=80',
-    fallbackImage: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=80',
-    gallery: [
-      'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1000&q=80'
-    ],
-    websiteUrl: 'https://letsrelaxspa.com/branch/bangkok-sukhumvit-39/',
-    websiteLabel: "Let's Relax 官網",
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lets+Relax+Spa+Sukhumvit+39+Bangkok',
-    grabSearch: "Let's Relax Spa Sukhumvit 39"
-  },
-  {
-    id: 'spa-7',
-    number: 7,
-    category: 'spa',
-    name: 'Oasis Spa (Sukhumvit 31)',
-    shortName: 'Oasis Spa (Sukhumvit 31)',
-    area: 'Sukhumvit 31',
-    transportMode: 'ride',
-    distanceBadge: '🚕 車程 10～12 分 (含免費接駁)',
-    distanceDetail: '距離飯店約 10～12 分鐘車程（提供鄰近空鐵站免費接駁車，需事先預約）。',
-    highlight: '知名的花園別墅型連鎖 SPA，被綠意與蓮花池環繞的蘭納風格別墅，附設半露天淋浴空間。招牌療程為「蘭納秘密 (Lanna Secret)」與「四手帝王按摩」。',
-    noteLabel: '招牌療程',
-    noteText: '蘭納秘密 (Lanna Secret)、四手帝王按摩；預約時可同時申請空鐵站免費接駁。',
-    tags: ['蘭納花園別墅', '蓮花池景觀', '四手帝王按摩', '免費接駁車'],
-    image: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1000&q=80',
-    fallbackImage: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1000&q=80',
-    gallery: [
-      'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1000&q=80'
-    ],
-    websiteUrl: 'https://www.oasisspa.net/destination/bangkok/oasis-spa-bangkok-sukhumvit-31/',
-    websiteLabel: 'Oasis Spa 官網',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=The+Oasis+Spa+Sukhumvit+31+Bangkok',
-    grabSearch: 'The Oasis Spa Sukhumvit 31'
-  },
-  {
-    id: 'spa-8',
-    number: 8,
-    category: 'spa',
-    name: 'BHAWA SPA on the eight',
-    shortName: 'BHAWA SPA (Soi 8)',
-    area: 'Sukhumvit 8',
-    transportMode: 'both',
-    distanceBadge: '🚶 步行 12～15 分 / 🚕 車程 5 分',
-    distanceDetail: '位於對街的 Sukhumvit 8 巷內，過天橋步行約 12～15 分鐘或搭車 5 分鐘即達。',
-    highlight: '由前 Divana 團隊成員創立的精品品牌，環境溫馨典雅，療程前提供多種自有品牌天然有機精油試聞挑選。',
-    noteLabel: '品牌特色',
-    noteText: '前 Divana 團隊打造，提供多款天然有機精油現場試聞挑選，質感極佳。',
-    tags: ['前 Divana 團隊', '有機精油試聞', '過天橋即達', '精品溫馨包廂'],
-    image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1000&q=80',
-    fallbackImage: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1000&q=80',
-    gallery: [
-      'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=80'
-    ],
-    websiteUrl: 'https://www.bhawaspa.com/',
-    websiteLabel: 'BHAWA SPA 官網',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=BHAWA+SPA+on+the+Eight+Sukhumvit+8+Bangkok',
-    grabSearch: 'BHAWA SPA on the Eight'
-  },
-  {
-    id: 'spa-9',
-    number: 9,
-    category: 'spa',
-    name: 'Yunomori Onsen & Spa Sukhumvit Soi 26',
-    shortName: 'Yunomori Onsen 日式湯森溫泉',
-    area: 'Sukhumvit 26',
-    transportMode: 'ride',
-    distanceBadge: '🚕 搭車約 15 分鐘',
-    distanceDetail: '距離飯店約 15 分鐘車程。',
-    highlight: '結合正統日式大浴場溫泉（天然礦物溫泉池、蘇打池、冷水池、蒸氣室）與泰式按摩的大型連鎖會館。附設日式餐廳與休息區，非常適合緩解運動後的肌肉痠痛。',
-    noteLabel: '設施亮點',
-    noteText: '天然礦物溫泉池 + 蘇打池 + 冷水池 + 泰式按摩 + 日式庭園餐廳，可待上半天。',
-    tags: ['日式大浴場溫泉', '天然礦物湯', '冷水池蒸氣室', '肌肉痠痛救星'],
-    image: 'https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=1000&q=80',
-    fallbackImage: 'https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=1000&q=80',
-    gallery: [
-      'https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&w=1000&q=80'
-    ],
-    websiteUrl: 'https://www.yunomorionsen.com/bangkok/',
-    websiteLabel: 'Yunomori 官網',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Yunomori+Onsen+and+Spa+Sukhumvit+26+Bangkok',
-    grabSearch: 'Yunomori Onsen & Spa Sukhumvit 26'
-  }
-];
-
-export const spaWarning = {
-  title: '⚠️ 營業狀態提醒：Urban Retreat 已永久歇業',
-  content: '位於 Asok 站旁的知名連鎖店 Urban Retreat 目前已永久歇業 (Permanently Closed)，規劃行程時請直接略過，建議改選 divana nurture spa 或 Let\'s Relax Terminal 21。'
+// 一、SPA 預約與套餐資訊：Let's Relax Bangkok The Allez Sukhumvit 13
+export const spaBookingInfo = {
+  branchName: "Let's Relax Bangkok The Allez Sukhumvit 13",
+  branchNameZh: '曼谷 The Allez 素坤逸 13 巷分店（3 樓）',
+  bookingNo: 'BLR2612190298',
+  bookingDate: '12/19',
+  bookingDay: '六',
+  bookingTime: 'At 11:00',
+  bookingTimeDisplay: '11:00 AM',
+  recommendedArrival: '10:45 AM（建議提前 15 分鐘報到）',
+  estimatedEndTime: '約 13:45 PM 結束（含課後芒果糯米飯茶點）',
+  guests: '2 位成人（雙人預約）',
+  packageName: '天堂放鬆',
+  packageNameEn: 'Heavenly Relax',
+  packageDuration: '165 分鐘（2 小時 45 分鐘）',
+  packageType: '無精油深層舒筋 ＋ 足底穴位 ＋ 溫熱草本球敷療',
+  address:
+    'No. 1, 3rd Floor, The Allez Sukhumvit 13, Soi Sukhumvit 13 (Sangjan), Sukhumvit Road, Khlong Toei Nuea, Watthana, Bangkok 10110',
+  landmarkNote: '位於 Sukhumvit 13 巷口 The Allez 商場 3 樓（緊鄰曼谷素坤逸凱悅酒店 Hyatt Regency Bangkok Sukhumvit）',
+  distanceFromHotel: '從下榻飯店 Travelodge Sukhumvit 11 出巷口左轉至隔壁 Sukhumvit 13 巷口即達，步行僅約 5～7 分鐘（約 450 公尺），免叫車、零塞車風險！',
+  btsAccess: '鄰近 BTS Nana 那那站（3 號出口步行約 3 分鐘 / 250 公尺）',
+  openingHours: '每日 10:00 – 24:00 (10:00 AM – 12:00 AM)',
+  phone: '+66 2-301-0179 / +66 8-2916-2809',
+  branchWebsiteUrl: 'https://letsrelaxspa.com/zh-hant/branches/bangkok-the-allez-sukhumvit-13/',
+  packageReferenceUrl: 'https://letsrelaxspa.com/zh-hant/branches/bangkok-terminal-21-asok/',
+  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lets+Relax+Spa+The+Allez+Sukhumvit+13+Bangkok',
+  grabSearch: "Let's Relax Spa The Allez Sukhumvit 13",
+  description:
+    '位於曼谷素坤逸核心商業區的「Let\'s Relax Bangkok The Allez Sukhumvit 13」，以現代泰式奢華美學結合泰國古典文學中的花卉藝術元素，在熱鬧的 Nana 與 Asok 商圈中打造靜謐優雅的都市綠洲。本次雙人預約的經典招牌「天堂放鬆（Heavenly Relax）」165 分鐘套餐，專為旅途深度釋放疲勞而設計——從 45 分鐘足底穴位反射按摩啟動循環，再銜接整整 120 分鐘的無精油傳統泰式舒筋拉筋與溫熱天然草藥球深層熱敷，療程結束後更免費招待招牌新鮮泰式芒果糯米飯與溫熱草本茶。',
+  packageSpecs: [
+    {
+      icon: '🧾',
+      label: '預約訂位編號',
+      value: 'Booking No: BLR2612190298（已完成雙人訂位）'
+    },
+    {
+      icon: '🕚',
+      label: '預約日期與時段',
+      value: '12/19 (六) 上午 At 11:00（建議 10:45 抵達櫃檯）'
+    },
+    {
+      icon: '🦶',
+      label: '第一階段（45 分鐘）',
+      value: '足底穴位反射按摩（Foot Reflexology）促進末梢循環'
+    },
+    {
+      icon: '🌿',
+      label: '第二階段（120 分鐘）',
+      value: '無精油傳統泰式舒筋按摩 ＋ 溫熱泰式草本球深層敷療'
+    },
+    {
+      icon: '🥭',
+      label: '療程後招牌招待',
+      value: '免費享用新鮮泰式芒果糯米飯 ＋ 溫熱草本香茅茶飲'
+    },
+    {
+      icon: '🚶',
+      label: '飯店步行直達',
+      value: 'Travelodge 出發步行 5～7 分鐘即達 The Allez 3 樓'
+    }
+  ],
+  timelineSteps: [
+    {
+      title: '① 10:38 飯店散步出發 → 10:45 報到迎賓',
+      desc: '從 Travelodge Sukhumvit 11 步行約 5～7 分鐘抵達隔壁 Sukhumvit 13 巷口 The Allez 3 樓，出示訂位編號 BLR2612190298，享用冰涼迎賓斑蘭香茅茶與溫水草本足浴洗禮。'
+    },
+    {
+      title: '② 11:00 – 11:45｜足底穴位反射按摩 (45 分鐘)',
+      desc: '於專屬人體工學舒適躺椅針對足底反射區與緊繃小腿進行精準穴位按壓，活絡血液循環與內臟機能代謝，將前一日步行的雙足疲憊徹底歸零。'
+    },
+    {
+      title: '③ 11:45 – 13:45｜泰式舒筋＋溫熱草本球敷療 (120 分鐘)',
+      desc: '換上寬鬆純棉泰式按摩服（全程無油清爽不黏膩），由認證芳療師施作古法指壓與被動瑜珈伸展，並以蒸氣加熱的薑黃、香茅、卡菲爾萊姆葉草藥球深層熱敷肩頸與背脊肌群。'
+    },
+    {
+      title: '④ 13:45｜招牌芒果糯米飯茶點 ＆ 午後行程銜接',
+      desc: '於靜謐休息區免費品嚐 Let\'s Relax 招牌新鮮芒果糯米飯佐椰漿與溫熱草本茶（芳療師小費可依滿意度準備約 100–200 THB / 位），清爽銜接下午米其林美食行程。'
+    }
+  ],
+  gallery: [
+    {
+      url: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80',
+      caption: "Let's Relax The Allez Sukhumvit 13 — 融合現代泰式奢華與古典文學花卉意象的靜謐水療空間",
+      tag: 'The Allez 分店空間'
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=80',
+      caption: '天堂放鬆套餐 (Heavenly Relax) — 120 分鐘傳統泰式無精油舒筋指壓與全身經絡深層放鬆',
+      tag: '120 分鐘泰式舒筋'
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1200&q=80',
+      caption: '正宗泰式溫熱草本球敷療 — 以蒸氣加熱天然香茅、薑黃與草藥包沿肩頸背脊深層熱敷舒緩',
+      tag: '溫熱草本球敷療'
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1200&q=80',
+      caption: '45 分鐘足底穴位反射按摩 (Foot Reflexology) — 刺激足部反射區、釋放旅途步行累積的雙腿壓力',
+      tag: '45 分鐘足底穴位'
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=80',
+      caption: '雙人靜謐芳療體驗 — 柔和暖光、天然草本香氛與高隱私度舒適包廂環境',
+      tag: '雙人靜謐包廂'
+    },
+    {
+      url: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1200&q=80',
+      caption: "療程後免費茶點招待 — Let's Relax 招牌新鮮芒果糯米飯與溫熱草本茶完美收尾",
+      tag: '課後招牌茶點'
+    }
+  ]
 };
 
 // 二、米其林星級與必比登推介美食
@@ -476,7 +337,7 @@ export const michelinList = [
     distanceDetail: '位於 Sukhumvit 26 巷，搭車約 10～12 分鐘（左右兩店緊鄰，系出同門，可有效分流排隊人潮）。',
     highlight: '綜合豬肉冬蔭功湯麵（含手工豬肉丸、肉片、脆皮豬肉與豬肝）搭配炸魚皮。',
     noteLabel: '營業時間',
-    noteText: '08:00–17:00，建議安排作為早午餐或午餐（可順遊對面或鄰近的 Yunomori Onsen）。',
+    noteText: '08:00–17:00，建議安排作為早午餐，或銜接 12/19 按摩結束後的午後美食行程。',
     tags: ['必比登連年蟬聯', '冬蔭功豬肉湯麵', '炸魚皮必點', '早午餐首選'],
     image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1000&q=80',
     fallbackImage: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1000&q=80',
@@ -904,33 +765,6 @@ export const extendedSections = [
         image: 'https://images.unsplash.com/photo-1603909223429-69bb7101f420?auto=format&fit=crop&w=800&q=80',
         websiteUrl: 'https://www.google.com/maps/search/?api=1&query=THE+DISPENSARY+Cannabis+Sukhumvit+Bangkok',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=THE+DISPENSARY+Cannabis+Sukhumvit+Bangkok'
-      }
-    ]
-  },
-  {
-    groupId: 'ext-spa',
-    groupTitle: '💆 周邊其他特色按摩館',
-    groupSubtitle: '高評價精緻按摩與專業視障深層指壓名店',
-    items: [
-      {
-        id: 'ext-s1',
-        name: 'URI Spa & Massage Asoke',
-        area: 'Asok Montri 路',
-        distanceBadge: '🚶 步行約 15 分鐘',
-        desc: '位於 Asok Montri 路上（步行約 15 分鐘），環境乾淨極簡、Google 評價高達 4.8 星的精緻按摩館。',
-        image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80',
-        websiteUrl: 'https://www.google.com/maps/search/?api=1&query=URI+Spa+and+Massage+Asoke+Bangkok',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=URI+Spa+and+Massage+Asoke+Bangkok'
-      },
-      {
-        id: 'ext-s2',
-        name: 'Perception Blind Massage',
-        area: 'Sathorn 區',
-        distanceBadge: '🚕 車程約 18～20 分鐘',
-        desc: '位於 Sathorn 區，由專業受訓視障按摩師提供極致深層穴位指壓的特色名店，手技精準到位。',
-        image: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80',
-        websiteUrl: 'https://www.perceptionblindmassage.com/',
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Perception+Blind+Massage+Sathorn+Bangkok'
       }
     ]
   },

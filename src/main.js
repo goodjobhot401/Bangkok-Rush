@@ -1,7 +1,6 @@
 import {
   hotelInfo,
-  spaList,
-  spaWarning,
+  spaBookingInfo,
   michelinList,
   michelinWarning,
   cannabisList,
@@ -15,32 +14,28 @@ const state = {
   activeTab: 'tab-hotel',
   hotelPhotoIndex: 0,
   hotelGalleryFilter: 'all',
+  spaPhotoIndex: 0,
   filters: {
-    spa: 'all',
     michelin: 'all',
     cannabis: 'all',
     extended: 'all'
   },
   spotlightIndex: {
-    spa: 0,
     michelin: 0,
     cannabis: 0,
     extended: 0
   },
   spotlightPhotoIdx: {
-    spa: 0,
     michelin: 0,
     cannabis: 0,
     extended: 0
   },
   showFullGrid: {
-    spa: false,
     michelin: false,
     cannabis: false,
     extended: false
   },
   filteredLists: {
-    spa: [],
     michelin: [],
     cannabis: [],
     extended: []
@@ -99,9 +94,9 @@ function scrollItemIntoViewIfOut(container, item, pad = 16) {
 function loadSavedIds() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : ['spa-1', 'food-1', 'food-8', 'can-1'];
+    return raw ? JSON.parse(raw) : ['food-1', 'food-8', 'can-1'];
   } catch {
-    return ['spa-1', 'food-1', 'food-8', 'can-1'];
+    return ['food-1', 'food-8', 'can-1'];
   }
 }
 
@@ -145,7 +140,16 @@ function getAllExtendedVenues() {
 }
 
 function getAllPrimaryVenues() {
-  return [...spaList, ...michelinList, ...cannabisList, ...getAllExtendedVenues()];
+  return [...michelinList, ...cannabisList, ...getAllExtendedVenues()];
+}
+
+function sanitizeSavedIds() {
+  const validIds = new Set(getAllPrimaryVenues().map((v) => v.id));
+  const cleaned = state.savedIds.filter((id) => validIds.has(id));
+  if (cleaned.length !== state.savedIds.length) {
+    state.savedIds = cleaned;
+    persistSavedIds();
+  }
 }
 
 // =========================================
@@ -418,12 +422,12 @@ function renderHotelSection() {
         <div>
           <div class="quick-cat-top">
             <span class="quick-cat-icon">💆‍♀️</span>
-            <span class="quick-cat-badge">9 間名店 + 1 避雷</span>
+            <span class="quick-cat-badge">已預約・12/19 11:00</span>
           </div>
-          <h3>一、大型連鎖按摩與頂級 SPA</h3>
-          <p>下樓步行 3 分鐘即達 divana nurture spa，另有 Let's Relax 四大分店、Health Land、Oasis Spa 與日式湯森溫泉。</p>
+          <h3>一、SPA 預約：Let's Relax Sukhumvit 13</h3>
+          <p>已完成雙人預約「天堂放鬆」165 分鐘套餐（Booking No: BLR2612190298），從飯店步行 5～7 分鐘即達 The Allez 3 樓。</p>
         </div>
-        <span class="quick-cat-link">前往 SPA 攻略分頁 →</span>
+        <span class="quick-cat-link">查看 SPA 預約憑證與套餐介紹 →</span>
       </div>
 
       <div class="quick-cat-card" data-jump-tab="tab-michelin">
@@ -454,10 +458,10 @@ function renderHotelSection() {
         <div>
           <div class="quick-cat-top">
             <span class="quick-cat-icon">🧭</span>
-            <span class="quick-cat-badge">12 間延伸口袋名單</span>
+            <span class="quick-cat-badge">10 間延伸口袋名單</span>
           </div>
           <h3>四、周邊其他補充選項（延伸備案）</h3>
-          <p>收錄 Phed Mark 打拋豬、Taling Pling 溫室泰菜、凌晨 4 點宵夜泰菜、4.8 星 URI 按摩與 24H 烘焙飛行甜點店。</p>
+          <p>收錄 Phed Mark 打拋豬、Taling Pling 溫室泰菜、凌晨 4 點宵夜泰菜與 24H 烘焙飛行甜點店。</p>
         </div>
         <span class="quick-cat-link">前往延伸備案分頁 →</span>
       </div>
@@ -611,22 +615,341 @@ function openHotelLightboxModal(startIndex = 0) {
 }
 
 // =========================================
+// 1B. 渲染 TAB 2: Let's Relax Bangkok The Allez Sukhumvit 13 預約與套餐專區
+// =========================================
+function updateSpaPhotoInPlace() {
+  const totalPhotos = spaBookingInfo.gallery.length;
+  const idx = state.spaPhotoIndex;
+  const currentPhoto = spaBookingInfo.gallery[idx] || spaBookingInfo.gallery[0];
+
+  const mainImg = document.getElementById('spa-main-img');
+  if (mainImg) {
+    mainImg.src = currentPhoto.url;
+    mainImg.alt = currentPhoto.caption;
+    mainImg.setAttribute('data-open-spa-lightbox', String(idx));
+  }
+
+  const passThumb = document.getElementById('spa-pass-thumb-box');
+  const passImg = document.getElementById('spa-pass-thumb-img');
+  if (passThumb) passThumb.setAttribute('data-open-spa-lightbox', String(idx));
+  if (passImg) passImg.src = currentPhoto.url;
+
+  const mainTag = document.getElementById('spa-main-tag');
+  if (mainTag) {
+    mainTag.textContent = `📸 ${currentPhoto.tag} (${idx + 1} / ${totalPhotos})`;
+  }
+
+  const mainCaption = document.getElementById('spa-main-caption');
+  if (mainCaption) {
+    mainCaption.textContent = currentPhoto.caption;
+  }
+
+  const thumbStrip = document.getElementById('spa-thumb-strip');
+  if (thumbStrip) {
+    thumbStrip.querySelectorAll('.hotel-thumb-item').forEach((el, i) => {
+      el.classList.toggle('active', i === idx);
+    });
+    const activeThumb = thumbStrip.querySelector('.hotel-thumb-item.active');
+    scrollItemIntoViewIfOut(thumbStrip, activeThumb, 16);
+  }
+
+  const prevUrl = spaBookingInfo.gallery[(idx - 1 + totalPhotos) % totalPhotos]?.url;
+  const nextUrl = spaBookingInfo.gallery[(idx + 1) % totalPhotos]?.url;
+  preloadImages([prevUrl, nextUrl]);
+}
+
+function renderSpaBookingSection() {
+  const mount = document.getElementById('spa-booking-mount');
+  if (!mount) return;
+
+  const totalPhotos = spaBookingInfo.gallery.length;
+  const currentPhoto = spaBookingInfo.gallery[state.spaPhotoIndex] || spaBookingInfo.gallery[0];
+
+  mount.innerHTML = `
+    <div class="section-intro-bar">
+      <div>
+        <span class="section-eyebrow">SPA RESERVATION CONFIRMED・12/19 (SAT) AT 11:00</span>
+        <h2 class="section-heading">💆‍♀️ SPA 預約資訊：${spaBookingInfo.branchName}</h2>
+        <p class="section-desc">已完成雙人訂位與套餐選擇！預約「${spaBookingInfo.packageName}（${spaBookingInfo.packageNameEn}）」165 分鐘頂級舒筋草本熱敷套餐，從下榻飯店步行 5～7 分鐘即達。</p>
+      </div>
+    </div>
+
+    <!-- 專屬 SPA 訂位憑證卡 -->
+    <div class="stay-pass-banner" style="margin-bottom: 26px;">
+      <div class="stay-pass-left">
+        <div class="stay-pass-thumb" id="spa-pass-thumb-box" data-open-spa-lightbox="${state.spaPhotoIndex}">
+          <img id="spa-pass-thumb-img" src="${currentPhoto.url}" alt="${spaBookingInfo.branchName}" />
+          <span class="thumb-badge">已確認預約</span>
+        </div>
+        <div class="stay-pass-info">
+          <div class="stay-pass-label">SPA BOOKING CONFIRMATION・雙人預約憑證</div>
+          <h3 class="stay-pass-hotel">${spaBookingInfo.branchName}</h3>
+          <div class="stay-pass-room">
+            <span class="room-highlight">🌿 ${spaBookingInfo.packageName} (${spaBookingInfo.packageNameEn})・2 位</span>
+            <span class="room-divider">｜</span>
+            <button type="button" class="booking-no-chip" data-copy-text="${spaBookingInfo.bookingNo}" title="點擊複製訂位編號">
+              Booking No: ${spaBookingInfo.bookingNo} 📋
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stay-pass-dates">
+        <div class="date-box">
+          <span class="date-label">DATE 預約日期</span>
+          <strong class="date-value">${spaBookingInfo.bookingDate} <small>(${spaBookingInfo.bookingDay})</small></strong>
+          <span class="date-sub">建議 10:45 報到</span>
+        </div>
+        <div class="date-arrow">
+          <span class="nights-pill">165 MINS・雙人套餐</span>
+          <div class="arrow-line"></div>
+        </div>
+        <div class="date-box">
+          <span class="date-label">TIME 預約時段</span>
+          <strong class="date-value">11:00 <small>AM</small></strong>
+          <span class="date-sub">預計 13:45 結束</span>
+        </div>
+      </div>
+
+      <div class="stay-pass-actions">
+        <button type="button" class="btn btn-gold btn-sm" data-copy-text="${spaBookingInfo.bookingNo}">
+          📋 複製訂位編號
+        </button>
+        <a href="${spaBookingInfo.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">
+          📍 Google Maps
+        </a>
+      </div>
+    </div>
+
+    <!-- 分店與「天堂放鬆」套餐主展示卡 -->
+    <div class="hotel-showcase-card">
+      <div class="hotel-hero-grid">
+        <!-- 左側：分店意境與療程步驟互動畫廊 -->
+        <div class="hotel-gallery-stage">
+          <div class="hotel-main-photo-wrap">
+            <img
+              id="spa-main-img"
+              src="${currentPhoto.url}"
+              alt="${currentPhoto.caption}"
+              data-open-spa-lightbox="${state.spaPhotoIndex}"
+              style="cursor: zoom-in;"
+              title="點擊放大檢視照片"
+            />
+            <span class="hotel-photo-tag" id="spa-main-tag">📸 ${currentPhoto.tag} (${state.spaPhotoIndex + 1} / ${totalPhotos})</span>
+            <button type="button" class="hotel-nav-arrow prev" id="spa-prev-btn" aria-label="上一張照片">‹</button>
+            <button type="button" class="hotel-nav-arrow next" id="spa-next-btn" aria-label="下一張照片">›</button>
+            <div class="hotel-photo-caption" id="spa-main-caption">${currentPhoto.caption}</div>
+          </div>
+          <div class="hotel-thumb-strip" id="spa-thumb-strip">
+            ${spaBookingInfo.gallery
+              .map(
+                (item, idx) => `
+              <div class="hotel-thumb-item ${idx === state.spaPhotoIndex ? 'active' : ''}" data-spa-photo-idx="${idx}" title="${item.caption}">
+                <img src="${item.url}" alt="${item.tag}" loading="lazy" />
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <!-- 右側：分店與「天堂放鬆」套餐完整介紹 -->
+        <div class="hotel-details-pane">
+          <div>
+            <span class="hotel-pane-eyebrow">✨ CONFIRMED SPA & PACKAGE・分店與套餐介紹</span>
+            <h2 class="hotel-pane-title">${spaBookingInfo.branchName}</h2>
+            <p class="hotel-pane-thai">${spaBookingInfo.branchNameZh}｜${spaBookingInfo.btsAccess}</p>
+
+            <div class="room-spotlight-box">
+              <div class="room-spotlight-header">
+                <span class="room-spotlight-name">🌿 「${spaBookingInfo.packageName}」套餐 (${spaBookingInfo.packageNameEn})</span>
+                <span class="room-spotlight-badge">Booking No: ${spaBookingInfo.bookingNo}</span>
+              </div>
+              <div class="room-spotlight-meta">
+                <span>📅 訂位時間：<strong>${spaBookingInfo.bookingDate} (${spaBookingInfo.bookingDay}) 上午 ${spaBookingInfo.bookingTime}</strong></span>
+                <span>👥 預約人數：<strong>${spaBookingInfo.guests}</strong></span>
+                <span>⏱️ 套餐時長：<strong>${spaBookingInfo.packageDuration}</strong></span>
+                <span>💆 療程內容：<strong>45 分鐘足底穴位 ＋ 120 分鐘無油泰式舒筋＆草本球熱敷</strong></span>
+              </div>
+            </div>
+
+            <p class="hotel-desc-text">${spaBookingInfo.description}</p>
+
+            <div class="hotel-address-box">
+              <strong>📍 分店地址：</strong>${spaBookingInfo.address}<br/>
+              <strong>🏢 所在樓層：</strong>${spaBookingInfo.landmarkNote}<br/>
+              <strong>🚶 飯店出發交通：</strong>${spaBookingInfo.distanceFromHotel}<br/>
+              <strong>🕒 營業時間：</strong>${spaBookingInfo.openingHours}｜<strong>☎️ 電話：</strong>${spaBookingInfo.phone}
+            </div>
+          </div>
+
+          <div class="hotel-action-row">
+            <a href="${spaBookingInfo.branchWebsiteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
+              🌐 The Allez 分店官網
+            </a>
+            <a href="${spaBookingInfo.packageReferenceUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              📜 天堂放鬆套餐參考頁
+            </a>
+            <a href="${spaBookingInfo.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+              📍 Google Maps 導航
+            </a>
+            <button type="button" class="btn btn-outline" data-copy-text="${spaBookingInfo.bookingNo}">
+              📋 複製訂位編號 (${spaBookingInfo.bookingNo})
+            </button>
+            <button type="button" class="btn btn-outline" data-copy-text="${spaBookingInfo.grabSearch}">
+              🚕 複製店名叫 Grab
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下方：「天堂放鬆」套餐規格與當日 165 分鐘體驗時間軸 -->
+      <div class="hotel-specs-section">
+        <h3 class="specs-section-title">✨ 「${spaBookingInfo.packageName} (${spaBookingInfo.packageNameEn})」雙人套餐規格總覽</h3>
+        <div class="room-specs-grid">
+          ${spaBookingInfo.packageSpecs
+            .map(
+              (spec) => `
+            <div class="spec-item-card">
+              <div class="spec-icon">${spec.icon}</div>
+              <div>
+                <div class="spec-label">${spec.label}</div>
+                <div class="spec-value">${spec.value}</div>
+              </div>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+
+        <h3 class="specs-section-title">🕚 12/19 (六) 當日體驗流程與行前提醒</h3>
+        <div class="facilities-grid">
+          ${spaBookingInfo.timelineSteps
+            .map(
+              (step) => `
+            <div class="facility-card">
+              <h4>${step.title}</h4>
+              <p>${step.desc}</p>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('spa-prev-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    state.spaPhotoIndex = (state.spaPhotoIndex - 1 + totalPhotos) % totalPhotos;
+    updateSpaPhotoInPlace();
+  });
+
+  document.getElementById('spa-next-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    state.spaPhotoIndex = (state.spaPhotoIndex + 1) % totalPhotos;
+    updateSpaPhotoInPlace();
+  });
+
+  mount.querySelectorAll('[data-spa-photo-idx]').forEach((thumb) => {
+    thumb.addEventListener('click', () => {
+      state.spaPhotoIndex = Number(thumb.getAttribute('data-spa-photo-idx'));
+      updateSpaPhotoInPlace();
+    });
+  });
+
+  mount.addEventListener('click', (e) => {
+    const lightboxTrigger = e.target.closest('[data-open-spa-lightbox]');
+    if (lightboxTrigger) {
+      const idx = Number(lightboxTrigger.getAttribute('data-open-spa-lightbox'));
+      openSpaLightboxModal(idx);
+    }
+  });
+}
+
+function openSpaLightboxModal(startIndex = 0) {
+  let currentIdx = startIndex;
+  const total = spaBookingInfo.gallery.length;
+  const modal = document.getElementById('detail-modal');
+  const mount = document.getElementById('modal-body-mount');
+  if (!modal || !mount) return;
+
+  const photo = spaBookingInfo.gallery[currentIdx] || spaBookingInfo.gallery[0];
+  mount.innerHTML = `
+    <div class="modal-gallery-main">
+      <img id="modal-spa-img" src="${photo.url}" alt="${photo.caption}" />
+      <button type="button" class="hotel-nav-arrow prev" id="modal-spa-prev" aria-label="上一張">‹</button>
+      <button type="button" class="hotel-nav-arrow next" id="modal-spa-next" aria-label="下一張">›</button>
+      <span class="hotel-photo-tag" id="modal-spa-tag">📸 ${photo.tag} (${currentIdx + 1} / ${total})</span>
+    </div>
+    <div class="modal-thumbs" id="modal-spa-thumbs">
+      ${spaBookingInfo.gallery
+        .map(
+          (item, idx) => `
+        <div class="modal-thumb ${idx === currentIdx ? 'active' : ''}" data-modal-sidx="${idx}" style="flex-shrink:0;">
+          <img src="${item.url}" alt="${item.tag}" loading="lazy" />
+        </div>
+      `
+        )
+        .join('')}
+    </div>
+    <div class="modal-content-pad">
+      <h3 id="modal-title" class="venue-title" style="font-size:1.25rem;margin-bottom:6px;">${photo.caption}</h3>
+      <p class="venue-subtitle" style="margin-bottom:0;">${spaBookingInfo.branchName} — 雙人「${spaBookingInfo.packageName}」套餐（12/19 11:00｜Booking No: ${spaBookingInfo.bookingNo}）</p>
+    </div>
+  `;
+
+  const updateModalInPlace = () => {
+    const p = spaBookingInfo.gallery[currentIdx] || spaBookingInfo.gallery[0];
+    const imgEl = document.getElementById('modal-spa-img');
+    const tagEl = document.getElementById('modal-spa-tag');
+    const titleEl = document.getElementById('modal-title');
+    const thumbsEl = document.getElementById('modal-spa-thumbs');
+    if (imgEl) {
+      imgEl.src = p.url;
+      imgEl.alt = p.caption;
+    }
+    if (tagEl) tagEl.textContent = `📸 ${p.tag} (${currentIdx + 1} / ${total})`;
+    if (titleEl) titleEl.textContent = p.caption;
+    if (thumbsEl) {
+      thumbsEl.querySelectorAll('.modal-thumb').forEach((t, i) => {
+        t.classList.toggle('active', i === currentIdx);
+      });
+      const activeThumb = thumbsEl.querySelector('.modal-thumb.active');
+      scrollItemIntoViewIfOut(thumbsEl, activeThumb, 16);
+    }
+    state.spaPhotoIndex = currentIdx;
+    updateSpaPhotoInPlace();
+  };
+
+  mount.querySelector('#modal-spa-prev')?.addEventListener('click', () => {
+    currentIdx = (currentIdx - 1 + total) % total;
+    updateModalInPlace();
+  });
+
+  mount.querySelector('#modal-spa-next')?.addEventListener('click', () => {
+    currentIdx = (currentIdx + 1) % total;
+    updateModalInPlace();
+  });
+
+  mount.querySelectorAll('[data-modal-sidx]').forEach((t) => {
+    t.addEventListener('click', () => {
+      currentIdx = Number(t.getAttribute('data-modal-sidx'));
+      updateModalInPlace();
+    });
+  });
+
+  const thumbsEl = document.getElementById('modal-spa-thumbs');
+  const activeModalThumb = thumbsEl?.querySelector('.modal-thumb.active');
+  scrollItemIntoViewIfOut(thumbsEl, activeModalThumb, 16);
+  modal.classList.remove('hidden');
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+// =========================================
 // 2. 渲染警告橫幅 (歇業與避雷提醒)
 // =========================================
 function renderWarnings() {
-  const spaWarnMount = document.getElementById('spa-warning-mount');
-  if (spaWarnMount) {
-    spaWarnMount.innerHTML = `
-      <div class="warning-callout">
-        <div class="warning-icon">⚠️</div>
-        <div class="warning-body">
-          <h4>${spaWarning.title}</h4>
-          <p>${spaWarning.content}</p>
-        </div>
-      </div>
-    `;
-  }
-
   const michelinWarnMount = document.getElementById('michelin-warning-mount');
   if (michelinWarnMount) {
     michelinWarnMount.innerHTML = `
@@ -1176,25 +1499,27 @@ function matchesQuery(item, q) {
   return hay.includes(q.toLowerCase());
 }
 
-function renderSpaGrid() {
-  const mount = document.getElementById('spa-grid-mount');
-  if (!mount) return;
-
-  const filter = state.filters.spa;
-  const q = state.searchQuery.trim();
-
-  const filtered = spaList.filter((item) => {
-    if (!matchesQuery(item, q)) return false;
-    if (filter === 'walk') return item.transportMode === 'walk' || item.transportMode === 'both';
-    if (filter === 'ride') return item.transportMode === 'ride';
-    return true;
-  });
-
-  renderCategorySpotlight('spa', filtered, 'spa-spotlight-mount', 'spa-grid-mount');
-
-  mount.innerHTML = filtered.length
-    ? filtered.map(createVenueCardHTML).join('')
-    : `<div class="empty-state-box"><h3>找不到符合條件的 SPA 按摩館</h3><p>請嘗試切換篩選條件或清除搜尋關鍵字。</p></div>`;
+function matchesSpaBooking(q) {
+  if (!q) return false;
+  const hay = [
+    spaBookingInfo.branchName,
+    spaBookingInfo.branchNameZh,
+    spaBookingInfo.bookingNo,
+    spaBookingInfo.packageName,
+    spaBookingInfo.packageNameEn,
+    spaBookingInfo.packageType,
+    spaBookingInfo.description,
+    spaBookingInfo.address,
+    '按摩',
+    'spa',
+    '芒果糯米飯',
+    '草本',
+    '足底'
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+  return hay.includes(q.toLowerCase());
 }
 
 function renderMichelinGrid() {
@@ -1341,7 +1666,7 @@ function renderSavedGrid() {
     mount.innerHTML = `
       <div class="empty-state-box">
         <h3>尚未收藏任何店家</h3>
-        <p>瀏覽「頂級 SPA 按摩」、「米其林必比登」或「中文友善大麻店」分頁時，點擊照片右上角的「♡ 收藏」即可建立你的 12/18–12/20 專屬清單！</p>
+        <p>瀏覽「米其林必比登」、「中文友善大麻店」或「延伸備案全集」分頁時，點擊照片右上角的「♡ 收藏」即可建立你的 12/18–12/20 專屬清單！</p>
       </div>
     `;
     return;
@@ -1351,7 +1676,6 @@ function renderSavedGrid() {
 }
 
 function renderAllGrids() {
-  renderSpaGrid();
   renderMichelinGrid();
   renderCannabisGrid();
   renderExtendedSections();
@@ -1389,23 +1713,16 @@ function handleGlobalSearch(query) {
   renderAllGrids();
 
   if (trimmed) {
-    const primaryMatches = getAllPrimaryVenues().filter((v) => matchesQuery(v, trimmed)).length;
-    const extMatches = extendedSections.reduce(
-      (acc, g) =>
-        acc +
-        g.items.filter((it) =>
-          [it.name, it.area, it.desc, it.distanceBadge].join(' ').toLowerCase().includes(trimmed.toLowerCase())
-        ).length,
-      0
-    );
-    const total = primaryMatches + extMatches;
+    const venueMatches = getAllPrimaryVenues().filter((v) => matchesQuery(v, trimmed)).length;
+    const spaMatched = matchesSpaBooking(trimmed);
+    const total = venueMatches + (spaMatched ? 1 : 0);
 
     statusBar?.classList.remove('hidden');
     if (keywordDisplay) keywordDisplay.textContent = trimmed;
     if (countDisplay) countDisplay.textContent = String(total);
 
     document.getElementById('tab-hotel')?.classList.remove('active');
-    document.getElementById('tab-spa')?.classList.add('active');
+    document.getElementById('tab-spa')?.classList.toggle('active', spaMatched);
     document.getElementById('tab-michelin')?.classList.add('active');
     document.getElementById('tab-cannabis')?.classList.add('active');
     document.getElementById('tab-extended')?.classList.add('active');
@@ -1563,11 +1880,16 @@ function showToast(message) {
 }
 
 async function copyTextToClipboard(text) {
+  const isBookingNo = text === spaBookingInfo.bookingNo;
   try {
     await navigator.clipboard.writeText(text);
-    showToast(`✅ 已複製「${text}」，可直接貼上 Grab 或 Google Maps！`);
+    showToast(
+      isBookingNo
+        ? `✅ 已複製訂位編號「${text}」，報到時可直接出示！`
+        : `✅ 已複製「${text}」，可直接貼上 Grab 或 Google Maps！`
+    );
   } catch {
-    showToast(`📋 店名：${text}`);
+    showToast(`📋 ${isBookingNo ? '訂位編號' : '店名'}：${text}`);
   }
 }
 
@@ -1575,7 +1897,9 @@ async function copyTextToClipboard(text) {
 // 8. 初始化與事件委派
 // =========================================
 function initApp() {
+  sanitizeSavedIds();
   renderHotelSection();
+  renderSpaBookingSection();
   renderWarnings();
   renderAllGrids();
 
@@ -1765,7 +2089,6 @@ function initApp() {
         const count = (state.filteredLists[cat] || []).length;
         toggleGridBtn.textContent = isOpen ? '🔼 收合下方全店列表' : `📋 展開全店卡片總覽 (${count})`;
         const gridMap = {
-          spa: 'spa-grid-mount',
           michelin: 'michelin-grid-mount',
           cannabis: 'cannabis-grid-mount',
           extended: 'extended-sections-mount'
@@ -1815,8 +2138,17 @@ function initApp() {
       return;
     }
 
+    if (state.activeTab === 'tab-spa') {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        const total = spaBookingInfo.gallery.length;
+        const delta = e.key === 'ArrowRight' ? 1 : -1;
+        state.spaPhotoIndex = (state.spaPhotoIndex + delta + total) % total;
+        updateSpaPhotoInPlace();
+      }
+      return;
+    }
+
     const tabToCat = {
-      'tab-spa': 'spa',
       'tab-michelin': 'michelin',
       'tab-cannabis': 'cannabis',
       'tab-extended': 'extended'

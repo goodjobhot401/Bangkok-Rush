@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>曼谷 Travelodge Sukhumvit 11 周邊全攻略｜12/18 - 12/20 雙人奢華慢旅</title>
-  <meta name="description" content="12/18 - 12/20 曼谷 Travelodge Sukhumvit 11 (Superior Premium Room 雙人房) 住宿資訊與周邊步行/車程 20 分鐘內頂級 SPA、米其林必比登美食、中文友善大麻店全攻略。" />
+  <meta name="description" content="12/18 - 12/20 曼谷 Travelodge Sukhumvit 11 住宿資訊、Let's Relax Bangkok The Allez Sukhumvit 13 天堂放鬆雙人 SPA 預約，以及周邊米其林必比登美食、中文友善大麻店全攻略。" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
           曼谷 <span class="gold-gradient-text">Sukhumvit 11</span> 周邊全攻略
         </h1>
         <p class="hero-subtitle">
-          以 <strong>Travelodge Sukhumvit 11</strong> 為中心點，精選步行與 20 分鐘車程內的頂級連鎖 SPA、米其林星級與必比登美食、台灣人主理中文友善餐麻館與在地私房備案。
+          以 <strong>Travelodge Sukhumvit 11</strong> 為中心點，整合已完成訂位的 <strong>Let's Relax 天堂放鬆雙人 SPA</strong>（12/19 11:00），並精選步行與 20 分鐘車程內的米其林星級與必比登美食、台灣人主理中文友善餐麻館與在地私房備案。
         </p>
       </div>
     </header>
@@ -47,8 +47,8 @@
           </button>
           <button class="tab-btn" data-tab="tab-spa" role="tab" aria-selected="false">
             <span class="tab-icon">💆‍♀️</span>
-            <span class="tab-text">頂級 SPA 按摩</span>
-            <span class="tab-count">9</span>
+            <span class="tab-text">SPA 預約資訊</span>
+            <span class="tab-tag">12/19 11:00</span>
           </button>
           <button class="tab-btn" data-tab="tab-michelin" role="tab" aria-selected="false">
             <span class="tab-icon">🍽️</span>
@@ -63,7 +63,7 @@
           <button class="tab-btn" data-tab="tab-extended" role="tab" aria-selected="false">
             <span class="tab-icon">🧭</span>
             <span class="tab-text">延伸備案全集</span>
-            <span class="tab-count">12</span>
+            <span class="tab-count">10</span>
           </button>
           <button class="tab-btn" data-tab="tab-saved" role="tab" aria-selected="false">
             <span class="tab-icon">❤️</span>
@@ -75,7 +75,7 @@
         <!-- 全站即時搜尋框 -->
         <div class="search-bar-box">
           <span class="search-icon">🔍</span>
-          <input type="text" id="global-search-input" placeholder="搜尋店名、蟹肉炒飯、溫泉、台灣人經營..." aria-label="搜尋攻略內容" />
+          <input type="text" id="global-search-input" placeholder="搜尋店名、蟹肉炒飯、天堂放鬆、台灣人經營..." aria-label="搜尋攻略內容" />
           <button id="clear-search-btn" class="clear-search-btn hidden" title="清除搜尋">✕</button>
         </div>
       </div>
@@ -96,29 +96,9 @@
         <div id="hotel-section-mount"></div>
       </section>
 
-      <!-- TAB 2: 一、大型連鎖按摩與頂級 SPA -->
+      <!-- TAB 2: Let's Relax Bangkok The Allez Sukhumvit 13 雙人預約與套餐專區 -->
       <section id="tab-spa" class="tab-panel" role="tabpanel">
-        <div class="section-intro-bar">
-          <div>
-            <span class="section-eyebrow">SECTION 01・WELLNESS & RELAXATION</span>
-            <h2 class="section-heading">一、大型連鎖按摩與頂級 SPA</h2>
-            <p class="section-desc">從 Travelodge Sukhumvit 11 出發，步行 3～18 分鐘或搭乘 Grab 車程 15 分鐘內的 9 間精選名店。</p>
-          </div>
-          <div class="filter-pills" data-filter-group="spa">
-            <button class="filter-pill active" data-filter="all">全部顯示 (9)</button>
-            <button class="filter-pill" data-filter="walk">🚶 可步行抵達 (4)</button>
-            <button class="filter-pill" data-filter="ride">🚕 搭車 10–15 分鐘 (5)</button>
-          </div>
-        </div>
-
-        <!-- SPA 互動式主視窗舞台 (左右滑動選店瀏覽) -->
-        <div id="spa-spotlight-mount"></div>
-
-        <!-- 歇業警告橫幅 -->
-        <div id="spa-warning-mount"></div>
-
-        <!-- SPA 卡片網格 (可展開/收合) -->
-        <div id="spa-grid-mount" class="venue-grid hidden"></div>
+        <div id="spa-booking-mount"></div>
       </section>
 
       <!-- TAB 3: 二、米其林星級與必比登推介美食 -->
@@ -178,12 +158,11 @@
           <div>
             <span class="section-eyebrow">SECTION 04・EXTENDED POCKET LIST</span>
             <h2 class="section-heading">四、周邊其他補充選項（延伸備案）</h2>
-            <p class="section-desc">涵蓋 Nana / Asok 周邊其他大麻專門店、4.8 星精緻按摩與視障深層指壓、Mark Wiens 打拋豬與凌晨 4 點宵夜泰菜。</p>
+            <p class="section-desc">涵蓋 Nana / Asok 周邊其他大麻專門店、Mark Wiens 打拋豬、溫室花園家常菜與凌晨 4 點宵夜泰菜。</p>
           </div>
           <div class="filter-pills" data-filter-group="extended">
-            <button class="filter-pill active" data-filter="all">全部延伸備案 (12)</button>
+            <button class="filter-pill active" data-filter="all">全部延伸備案 (10)</button>
             <button class="filter-pill" data-filter="ext-cannabis">🌿 延伸大麻店 (5)</button>
-            <button class="filter-pill" data-filter="ext-spa">💆 特色按摩館 (2)</button>
             <button class="filter-pill" data-filter="ext-food">🌶️ 人氣泰式餐廳 (5)</button>
           </div>
         </div>
@@ -220,6 +199,7 @@
         </div>
         <div class="footer-links">
           <a href="https://www.travelodgehotels.asia/travelodge-sukhumvit-11/" target="_blank" rel="noopener noreferrer">Travelodge 官網</a>
+          <a href="https://letsrelaxspa.com/zh-hant/branches/bangkok-the-allez-sukhumvit-13/" target="_blank" rel="noopener noreferrer">Let's Relax 預約分店</a>
           <a href="https://www.google.com/maps/search/?api=1&query=Travelodge+Sukhumvit+11+Bangkok" target="_blank" rel="noopener noreferrer">飯店 Google Maps</a>
           <a href="https://guide.michelin.com/tw/zh_TW/bangkok-region/bangkok/restaurants" target="_blank" rel="noopener noreferrer">曼谷米其林指南</a>
         </div>
