@@ -283,8 +283,8 @@ export const spaBookingInfo = {
       desc: '換上寬鬆純棉泰式按摩服（全程無油清爽不黏膩），由認證芳療師施作古法指壓與被動瑜珈伸展，並以蒸氣加熱的薑黃、香茅、卡菲爾萊姆葉草藥球深層熱敷肩頸與背脊肌群。'
     },
     {
-      title: '④ 13:45｜招牌芒果糯米飯茶點 ＆ 午後行程銜接',
-      desc: '於靜謐休息區免費品嚐 Let\'s Relax 招牌新鮮芒果糯米飯佐椰漿與溫熱草本茶（芳療師小費可依滿意度準備約 100–200 THB / 位），清爽銜接下午米其林美食行程。'
+      title: '④ 13:45｜招牌芒果糯米飯茶點 → 銜接 14:00 餐廳預約',
+      desc: '免費品嚐招牌芒果糯米飯與熱茶（小費建議約 100–200 THB / 位），結束後直接叫 Grab 車程約 12～15 分鐘，無縫銜接 14:00 已預約的「Supanniga Eating Room Thonglor」午餐！'
     }
   ],
   gallery: [
@@ -318,6 +318,126 @@ export const spaBookingInfo = {
       caption: "療程後免費茶點招待 — Let's Relax 招牌新鮮芒果糯米飯與溫熱草本茶完美收尾",
       tag: '課後招牌茶點'
     }
+  ]
+};
+
+// 一之二、餐廳預約與完整菜單資訊：Supanniga Eating Room Thonglor (Sukhumvit)
+export const diningBookingInfo = {
+  restaurantName: 'Supanniga Eating Room Thonglor (Sukhumvit)',
+  restaurantNameZh: '蘇潘尼加餐廳 通羅店｜米其林指南入選・泰東桐艾府與孔敬阿嬤家傳菜',
+  awardBadge: '📕 米其林指南入選餐廳（MICHELIN Guide Selected）',
+  bookingDateFull: 'Sat, December 19, 2026',
+  bookingDate: '12/19',
+  bookingDay: '六',
+  bookingTime: '2:00 pm',
+  bookingTime24: '14:00',
+  guestsNote: '午餐預約已確認（2026/12/19 週六 14:00）',
+  address: '160/11 Soi Sukhumvit 55 (Thonglor, near Soi 6), Khlong Tan Nuea, Watthana, Bangkok 10110, Thailand',
+  area: 'Thonglor (Sukhumvit 55)',
+  btsAccess: 'BTS Thong Lo 通羅站（3 號出口轉計程車約 3 分鐘，或步行約 10–12 分鐘至 Thonglor Soi 6 旁）',
+  distanceFromSpa:
+    '無縫銜接上一站！13:45 於 Let\'s Relax (Sukhumvit 13) 按摩結束後，直接搭乘 Grab 前往 Thonglor 分店車程約 12～15 分鐘（若遇週末車多可先致電餐廳保留座位）。',
+  distanceFromHotel: '從下榻飯店 Travelodge Sukhumvit 11 搭乘 Grab 車程約 15 分鐘。',
+  openingHours: '每日 10:00 – 22:00（最後點餐 Last Order 21:00）',
+  phone: '+66 91-774-9808',
+  officialWebsiteUrl: 'https://www.supannigaeatingroom.com/',
+  menuPdfUrl: 'https://www.supannigaeatingroom.com/Online_Food%20Menu%20SUPANNIGA%20THONGLOR%202026.pdf',
+  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Supanniga+Eating+Room+Thonglor+Bangkok',
+  grabSearch: 'Supanniga Eating Room Thonglor',
+  priceNote: '菜單標價為泰銖（THB），結帳另加 10% 服務費與 7% 政府營業稅（VAT）',
+  description:
+    '連年獲選《曼谷米其林指南》推薦的當代泰菜名店「Supanniga Eating Room Thonglor」，食譜源自創辦人阿嬤 Khun Yai Somsri 的家傳手藝——完美揉合泰東沿海「桐艾府（Trat）」的豐饒海鮮、頂級魚露與珍稀香草，以及泰東北「孔敬（Khon Kaen）」的炭烤與辛香風味。通羅旗艦店以摩登雅緻的雙層洋房融合傳統織布機元素，氛圍溫馨有質感，是 12/19（六）中午做完 SPA 後最棒的米其林午宴首選！',
+  signatureDishes: [
+    {
+      icon: '🥘',
+      label: '米其林推薦必點 #1（P.06 / P.18）',
+      value: 'Moo Cha Muang 慢燉茶孟葉五花肉（380 THB）'
+    },
+    {
+      icon: '🥬',
+      label: '米其林推薦必點 #2（P.06 / P.22）',
+      value: 'Ka Lum Tod Nam Pla Dee 桐艾魚露熗炒高麗菜（220 THB）'
+    },
+    {
+      icon: '🦀',
+      label: '招牌巨無霸蟹肉咖哩（P.06 / P.10）',
+      value: 'Gaeng Crab Meat Bai Cha Plu 蟹肉蟹黃假蒟葉紅咖哩（760 THB）'
+    },
+    {
+      icon: '🍚',
+      label: '超人氣蟹肉主食（P.08 / P.24）',
+      value: '手拌巨無霸蟹肉飯 / 爆量蟹肉炒飯（各 560 THB）'
+    },
+    {
+      icon: '🍊',
+      label: '皇室傳統開胃拼盤（P.07 / P.12–13）',
+      value: 'Supanniga 開胃拼盤（含鮮橙肉末＆包葉一口吃，360 THB）'
+    },
+    {
+      icon: '🥥',
+      label: '招牌甜點與特調（P.28 / P.34）',
+      value: '現烤椰漿小鬆餅（200 THB）＆金桔酸甜泰茶（190 THB）'
+    }
+  ],
+  diningTips: [
+    {
+      title: '① 13:45 SPA 結束 → 14:00 抵達通羅店',
+      desc: 'Let\'s Relax 按摩約 13:45 結束，建議一結束即用 Grab 叫車定位「Supanniga Eating Room Thonglor」。若通羅主幹道（Sukhumvit 55）稍有車潮，可撥打 +66 91-774-9808 告知已在路上。'
+    },
+    {
+      title: '② 雙人點餐黃金組合建議',
+      desc: '推薦點 1 份「開胃小點（包葉一口吃 Mieng Yong 或開胃拼盤）」＋ 1 道「慢燉茶孟葉五花肉或蟹肉假蒟葉紅咖哩」＋ 1 盤「桐艾魚露炒高麗菜」＋ 1 份「蟹肉炒飯或白飯」，份量精緻剛好！'
+    },
+    {
+      title: '③ 辣度與口味貼心提醒',
+      desc: '泰東紅咖哩（雙辣椒標示）與蝦醬辣沾醬辣度較鮮明；茶孟葉燉豬肉（單辣椒微甘酸）、魚露高麗菜、蟹肉烘蛋（380 THB）與蟹肉炒飯則溫潤不辣，極適合搭配享用。'
+    },
+    {
+      title: '④ 餐後順遊 Thonglor 質感街區',
+      desc: '餐廳位於通羅 Soi 6 旁核心地段，午宴結束後可散步逛 Thonglor 精品咖啡廳、theCOMMONS 文青聚落，或搭車回飯店頂樓泳池欣賞素坤逸夕陽。'
+    }
+  ],
+  menuPages: [
+    { page: 1, group: 'story', tag: 'P.01 菜單封面', url: './src/assets/supanniga/menu_01.jpg', caption: 'P.01｜Supanniga Eating Room Thonglor 2026 官方菜單封面（價格另加 10% 服務費與 7% VAT）' },
+    { page: 2, group: 'story', tag: 'P.02 品牌扉頁', url: './src/assets/supanniga/menu_02.jpg', caption: 'P.02｜From Trat to Bangkok — 從泰東桐艾府到曼谷的風味起點' },
+    { page: 3, group: 'story', tag: 'P.03 品牌扉頁', url: './src/assets/supanniga/menu_03.jpg', caption: 'P.03｜A Family Recipe Journey — 傳承三代的阿嬤家傳食譜之旅' },
+    { page: 4, group: 'story', tag: 'P.04 品牌故事', url: './src/assets/supanniga/menu_04.jpg', caption: 'P.04｜Roots & Inspirations — Khun Yai Somsri 阿嬤的料理根源與靈感（泰文篇）' },
+    { page: 5, group: 'story', tag: 'P.05 品牌地圖', url: './src/assets/supanniga/menu_05.jpg', caption: 'P.05｜桐艾府 (Trat)・孔敬 (Khon Kaen)・曼谷 (Bangkok) 三地飲食文化地圖' },
+    { page: 6, group: 'signature', tag: 'P.06 ⭐ 米其林招牌', url: './src/assets/supanniga/menu_06.jpg', caption: 'P.06｜米其林推薦招牌菜：慢燉茶孟葉五花肉 (380.-)、桐艾魚露高麗菜 (220.-)、蟹肉假蒟葉紅咖哩 (760.-)、伊善和牛綠咖哩 (650.-)' },
+    { page: 7, group: 'signature', tag: 'P.07 招牌精選名菜', url: './src/assets/supanniga/menu_07.jpg', caption: 'P.07｜招牌開胃拼盤 (360.-)、炸蟹肉鑲殼 Pu Jah (460.-)、帕能牛腱 (340.-)、女婿蛋 (200.-)、蝦醬拌飯 (280.-)' },
+    { page: 8, group: 'signature', tag: 'P.08 螃蟹與大頭蝦', url: './src/assets/supanniga/menu_08.jpg', caption: 'P.08｜尖竹汶蟹肉炒河粉 (560.-)、炭烤大頭河蝦泰式炒河粉 (460.-)、爆量蟹肉炒飯 (560.-)' },
+    { page: 9, group: 'signature', tag: 'P.09 巨無霸蟹肉特選', url: './src/assets/supanniga/menu_09.jpg', caption: 'P.09｜黃咖哩炒蟹肉三鮮 (560.-)、手拌巨無霸鮮蟹肉飯 Khao Kayum Puu (560.-)' },
+    { page: 10, group: 'signature', tag: 'P.10 炭烤河蝦＆蟹咖哩', url: './src/assets/supanniga/menu_10.jpg', caption: 'P.10｜炭烤巨無霸大頭河蝦 (1隻 260.- / 3隻 750.-)、素叻他尼蟹肉蟹黃假蒟葉紅咖哩 (760.-)' },
+    { page: 11, group: 'signature', tag: 'P.11 三水野生鱸魚', url: './src/assets/supanniga/menu_11.jpg', caption: 'P.11｜蒜香胡椒酥炸三水鱸魚 (520.-)、青檸辣椒清蒸三水鱸魚 (520.-)' },
+    { page: 12, group: 'appetizer', tag: 'P.12 皇室開胃小點', url: './src/assets/supanniga/menu_12.jpg', caption: 'P.12｜鮮橙花生肉末一口吃 Ma Hor (200.-)、辣蝦膏豬油渣脆鍋巴 Khao Tung (180.-)' },
+    { page: 13, group: 'appetizer', tag: 'P.13 包葉一口吃', url: './src/assets/supanniga/menu_13.jpg', caption: 'P.13｜肉鬆烤椰絲假蒟葉一口吃 Mieng Yong (200.-) ＆ Supanniga 招牌開胃小點拼盤' },
+    { page: 14, group: 'appetizer', tag: 'P.14 酥炸開胃小點', url: './src/assets/supanniga/menu_14.jpg', caption: 'P.14｜百香果沾醬酥炸野菇蓮藕片 (200.-) ＆ 傳統伊善風味炸豬肉乾' },
+    { page: 15, group: 'appetizer', tag: 'P.15 鮮蝦雲吞＆魚餅', url: './src/assets/supanniga/menu_15.jpg', caption: 'P.15｜酸甜梅子醬酥炸鮮蝦雲吞 (260.-)、手工泰式炸魚餅 Thai Fish Cake (290.-)' },
+    { page: 16, group: 'appetizer', tag: 'P.16 泰式涼拌沙拉', url: './src/assets/supanniga/menu_16.jpg', caption: 'P.16｜炭烤大蝦柚子沙拉 Yum Som-O (390.-)、泰式酸辣香草拌牛腱 Yum Nue Lai (260.-)' },
+    { page: 17, group: 'appetizer', tag: 'P.17 蟹黃與象島蝦醬', url: './src/assets/supanniga/menu_17.jpg', caption: 'P.17｜蟹黃辣沾醬佐時蔬 Nam Prik Khai Pu (460.-)、象島頂級蝦醬佐整尾鯖魚與時蔬 (300.-)' },
+    { page: 18, group: 'main', tag: 'P.18 招牌咖哩與慢燉', url: './src/assets/supanniga/menu_18.jpg', caption: 'P.18｜蟹肉假蒟葉紅咖哩 (760.-)、阿嬤慢燉茶孟葉五花肉 Moo Cha Muang (380.-)、椰奶南薑鱸魚湯' },
+    { page: 19, group: 'main', tag: 'P.19 瑪莎曼＆冬蔭功', url: './src/assets/supanniga/menu_19.jpg', caption: 'P.19｜慢燉雞腿瑪莎曼咖哩附甩餅、巨無霸大頭蝦濃郁冬蔭功湯、紅咖哩牛腱' },
+    { page: 20, group: 'main', tag: 'P.20 炭火直烤河蝦', url: './src/assets/supanniga/menu_20.jpg', caption: 'P.20｜Charcoal Grilled — 炭烤巨無霸大頭河蝦佐秘製酸辣海鮮醬 (260.- / 750.-)' },
+    { page: 21, group: 'main', tag: 'P.21 炭烤伊善和牛排', url: './src/assets/supanniga/menu_21.jpg', caption: 'P.21｜炭烤伊善和牛牛排佐烤蛋香糯米餅與羅望子辣醬 Isan Wagyu Beef Steak (740.-)' },
+    { page: 22, group: 'main', tag: 'P.22 家常熱炒＆蟹烘蛋', url: './src/assets/supanniga/menu_22.jpg', caption: 'P.22｜香菇炒芥蘭 (220.-)、桐艾魚露熗炒高麗菜 (220.-)、爆量蟹肉塊泰式烘蛋 Khai Jiew Pu (380.-)' },
+    { page: 23, group: 'main', tag: 'P.23 特色海鮮熱炒', url: './src/assets/supanniga/menu_23.jpg', caption: 'P.23｜象島蝦醬蟹肉鮮蝦特色烘蛋 Kai Yok Song (720.-)、黃咖哩炒蟹肉三鮮 (560.-)' },
+    { page: 24, group: 'main', tag: 'P.24 招牌蟹肉飯食', url: './src/assets/supanniga/menu_24.jpg', caption: 'P.24｜手拌巨無霸蟹肉飯 Khao Kayum Puu (560.-)、大塊蟹肉炒飯 Crab Meat Fried Rice (560.-)' },
+    { page: 25, group: 'main', tag: 'P.25 鳳梨與野菇炒飯', url: './src/assets/supanniga/menu_25.jpg', caption: 'P.25｜鮮蝦培根臘腸腰果鳳梨炒飯 Pineapple Fried Rice (360.-)、野菇蔬食炒飯 (250.-)' },
+    { page: 26, group: 'main', tag: 'P.26 蔬食綠咖哩＆炸物', url: './src/assets/supanniga/menu_26.jpg', caption: 'P.26｜蔬食專區：百香果醬酥炸野菇蓮藕 (200.-)、濃郁綠咖哩野菇 (250.-)' },
+    { page: 27, group: 'main', tag: 'P.27 蔬食熱炒與炒飯', url: './src/assets/supanniga/menu_27.jpg', caption: 'P.27｜蔬食專區：醬香熗炒高麗菜 (220.-)、綜合野菇時蔬炒飯 (250.-)' },
+    { page: 28, group: 'dessert_drink', tag: 'P.28 泰式傳統甜點', url: './src/assets/supanniga/menu_28.jpg', caption: 'P.28｜甜點：現烤椰漿小鬆餅 (200.-)、泰奶義式奶酪 (150.-)、椰奶雙色湯圓 Bua Loy (120.-)、芒果糯米飯' },
+    { page: 29, group: 'dessert_drink', tag: 'P.29 飲品扉頁', url: './src/assets/supanniga/menu_29.jpg', caption: 'P.29｜"We serve happiness at the table" — 調酒與茶飲專區扉頁' },
+    { page: 30, group: 'dessert_drink', tag: 'P.30 泰式招牌調酒', url: './src/assets/supanniga/menu_30.jpg', caption: 'P.30｜招牌調酒：Whitewash Coco、Pandan Smooth、Honey Honey、Mango On The Rock (各 370.-)' },
+    { page: 31, group: 'dessert_drink', tag: 'P.31 經典改編調酒', url: './src/assets/supanniga/menu_31.jpg', caption: 'P.31｜經典改編調酒：Reverse Dirty Martini、Spritz Bianco、Rum Old-Fashioned (各 370.-)' },
+    { page: 32, group: 'dessert_drink', tag: 'P.32 Mojito & G&T', url: './src/assets/supanniga/menu_32.jpg', caption: 'P.32｜金桔蜂蜜/西瓜/鳳梨荔枝 Mojito ＆ 木橘龍眼/薑汁檸檬 Gin & Tonic (各 370.-)' },
+    { page: 33, group: 'dessert_drink', tag: 'P.33 分享壺桑格莉亞', url: './src/assets/supanniga/menu_33.jpg', caption: 'P.33｜紅白酒鮮果桑格莉亞分享壺 Red / White Sangria Jug (1,390.- / 壺)' },
+    { page: 34, group: 'dessert_drink', tag: 'P.34 無酒精特調', url: './src/assets/supanniga/menu_34.jpg', caption: 'P.34｜無酒精特調：金桔酸甜泰茶 Calamansi Sour Thai Tea (190.-)、金桔氣泡飲' },
+    { page: 35, group: 'dessert_drink', tag: 'P.35 精品咖啡系列', url: './src/assets/supanniga/menu_35.jpg', caption: 'P.35｜咖啡：金桔氣泡濃縮咖啡 Sparkling Espresso Calamansi (160.-)、冰美式/拿鐵 (140.-)' },
+    { page: 36, group: 'dessert_drink', tag: 'P.36 招牌花草拼配茶', url: './src/assets/supanniga/menu_36.jpg', caption: 'P.36｜拼配花草茶：洋甘菊蝶豆花舒心茶 Jai Yen Yen、鐵觀音薑香香茅茶 (冷/熱 220.-)' },
+    { page: 37, group: 'dessert_drink', tag: 'P.37 經典泰式冰茶', url: './src/assets/supanniga/menu_37.jpg', caption: 'P.37｜泰式冰茶：泰式冰檸茶、正宗泰式冰奶茶、泰式冰紅茶 (各 120.-)' },
+    { page: 38, group: 'dessert_drink', tag: 'P.38 現榨果汁＆椰子水', url: './src/assets/supanniga/menu_38.jpg', caption: 'P.38｜現榨鮮果：柳橙汁 (140.-)、鳳梨汁/西瓜汁 (120.-)、整顆新鮮椰子水 (140.-)' },
+    { page: 39, group: 'dessert_drink', tag: 'P.39 香茅飲＆氣泡水', url: './src/assets/supanniga/menu_39.jpg', caption: 'P.39｜香茅草本茶、Saiyok 氣泡礦泉水與軟性飲料' },
+    { page: 40, group: 'story', tag: 'P.40 菜單封底', url: './src/assets/supanniga/menu_40.jpg', caption: 'P.40｜Supanniga Group 封底與 Thonglor 分店聯絡資訊 (091-774-9808)' }
   ]
 };
 
@@ -468,37 +588,8 @@ export const michelinList = [
     grabSearch: 'Here Hai Restaurant Ekkamai'
   },
   {
-    id: 'food-6',
-    number: 6,
-    category: 'michelin',
-    name: 'Supanniga Eating Room by Khun Yai',
-    shortName: 'Supanniga 泰東家常菜',
-    subName: '阿嬤秘傳泰東與孔敬家常名菜',
-    award: '米其林指南入選餐廳',
-    awardType: 'selected',
-    area: 'Thonglor / Sathorn 10',
-    transportMode: 'ride',
-    distanceBadge: '🚕 搭車約 15 分鐘',
-    distanceDetail: 'Thonglor 分店車程約 15 分鐘（另有 Sathorn 10 分店車程約 18 分鐘）。',
-    highlight: '泰東與孔敬家常菜，推薦包葉一口吃（Miang Kham）、慢燉五花肉（Moo Cha Muang）、蟹肉辣椒醬。',
-    noteLabel: '推薦必點',
-    noteText: '包葉一口吃 (Miang Kham)、慢燉五花肉、蟹肉辣椒醬，環境摩登雅緻。',
-    tags: ['米其林入選', 'Thonglor 質感餐廳', '包葉一口吃', '慢燉五花肉'],
-    image: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=1000&q=80',
-    fallbackImage: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=1000&q=80',
-    gallery: [
-      'https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80',
-      'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80'
-    ],
-    websiteUrl: 'https://www.supannigaeatingroom.com/',
-    websiteLabel: 'Supanniga 官網',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Supanniga+Eating+Room+Thonglor+Bangkok',
-    grabSearch: 'Supanniga Eating Room Thonglor'
-  },
-  {
     id: 'food-7',
-    number: 7,
+    number: 6,
     category: 'michelin',
     name: 'Baan Ice (Thonglor)',
     shortName: 'Baan Ice 辛香泰南菜',
@@ -527,7 +618,7 @@ export const michelinList = [
   },
   {
     id: 'food-8',
-    number: 8,
+    number: 7,
     category: 'michelin',
     name: 'KHAO (Ekkamai)',
     shortName: 'KHAO 米其林一星泰菜',

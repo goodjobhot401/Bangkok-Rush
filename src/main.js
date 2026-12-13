@@ -1,6 +1,7 @@
 import {
   hotelInfo,
   spaBookingInfo,
+  diningBookingInfo,
   michelinList,
   michelinWarning,
   cannabisList,
@@ -15,6 +16,8 @@ const state = {
   hotelPhotoIndex: 0,
   hotelGalleryFilter: 'all',
   spaPhotoIndex: 0,
+  diningMenuIndex: 5, // 預設顯示 P.06 米其林推薦招牌名菜頁
+  diningMenuFilter: 'all',
   filters: {
     michelin: 'all',
     cannabis: 'all',
@@ -408,12 +411,12 @@ function renderHotelSection() {
         .join('')}
     </div>
 
-    <!-- 四大主題攻略快速傳送門 -->
+      <!-- 四大主題攻略快速傳送門 -->
     <div class="section-intro-bar" style="margin-top: 42px;">
       <div>
-        <span class="section-eyebrow">EXPLORE SUKHUMVIT 11 & BEYOND</span>
-        <h2 class="section-heading">從飯店出發：四大主題全攻略導覽</h2>
-        <p class="section-desc">點擊下方主題卡片或頂部 Tab 分頁，立即查看各店家的實景照片、官方網站與 Google Maps 導航。</p>
+        <span class="section-eyebrow">CONFIRMED BOOKINGS & EXPLORE SUKHUMVIT 11</span>
+        <h2 class="section-heading">已預約行程 ＆ 周邊主題攻略快速導覽</h2>
+        <p class="section-desc">點擊下方卡片或頂部 Tab 分頁，立即查看已確認的 SPA 與米其林餐廳預約憑證、完整菜單圖輯與周邊口袋名單。</p>
       </div>
     </div>
 
@@ -424,20 +427,32 @@ function renderHotelSection() {
             <span class="quick-cat-icon">💆‍♀️</span>
             <span class="quick-cat-badge">已預約・12/19 11:00</span>
           </div>
-          <h3>一、SPA 預約：Let's Relax Sukhumvit 13</h3>
-          <p>已完成雙人預約「天堂放鬆」165 分鐘套餐（Booking No: BLR2612190298），從飯店步行 5～7 分鐘即達 The Allez 3 樓。</p>
+          <h3>SPA 預約：Let's Relax Sukhumvit 13</h3>
+          <p>雙人預約「天堂放鬆」165 分鐘套餐（Booking No: BLR2612190298），從飯店步行 5～7 分鐘即達 The Allez 3 樓。</p>
         </div>
-        <span class="quick-cat-link">查看 SPA 預約憑證與套餐介紹 →</span>
+        <span class="quick-cat-link">查看 SPA 預約憑證與套餐 →</span>
+      </div>
+
+      <div class="quick-cat-card" data-jump-tab="tab-dining">
+        <div>
+          <div class="quick-cat-top">
+            <span class="quick-cat-icon">🍴</span>
+            <span class="quick-cat-badge">已預約・12/19 14:00</span>
+          </div>
+          <h3>餐廳預約：Supanniga Thonglor</h3>
+          <p>米其林指南入選泰東與孔敬家傳名菜（週六 2:00 PM），內建 2026 官方完整 40 頁高畫質菜單圖輯。</p>
+        </div>
+        <span class="quick-cat-link">查看餐廳預約與 40 頁菜單 →</span>
       </div>
 
       <div class="quick-cat-card" data-jump-tab="tab-michelin">
         <div>
           <div class="quick-cat-top">
             <span class="quick-cat-icon">🍽️</span>
-            <span class="quick-cat-badge">8 間星級/必比登</span>
+            <span class="quick-cat-badge">7 間星級/必比登</span>
           </div>
-          <h3>二、米其林星級與必比登美食</h3>
-          <p>精選米其林一星 KHAO、榮泰豬肉米粉湯、Here Hai 瘋狂蟹肉炒飯、紅大哥水門雞飯、波羅炸雞與泰東餐酒館。</p>
+          <h3>米其林星級與必比登候選美食</h3>
+          <p>精選米其林一星 KHAO、榮泰豬肉米粉湯、Here Hai 瘋狂蟹肉炒飯、紅大哥水門雞飯、波羅炸雞與 Sri Trat 泰東餐酒館。</p>
         </div>
         <span class="quick-cat-link">前往米其林美食分頁 →</span>
       </div>
@@ -448,7 +463,7 @@ function renderHotelSection() {
             <span class="quick-cat-icon">🌿</span>
             <span class="quick-cat-badge">步行 2～15 分鐘</span>
           </div>
-          <h3>三、台灣人經營與中文友善大麻店</h3>
+          <h3>台灣人經營與中文友善大麻店</h3>
           <p>鎖定正宗台灣老闆主理「餐麻館」GOLDEN HOUR BKK（鹽酥雞+飛行甜點），以及飯店旁步行 2 分鐘 KANA PURE。</p>
         </div>
         <span class="quick-cat-link">前往中文友善大麻店分頁 →</span>
@@ -460,7 +475,7 @@ function renderHotelSection() {
             <span class="quick-cat-icon">🧭</span>
             <span class="quick-cat-badge">10 間延伸口袋名單</span>
           </div>
-          <h3>四、周邊其他補充選項（延伸備案）</h3>
+          <h3>周邊其他補充選項（延伸備案）</h3>
           <p>收錄 Phed Mark 打拋豬、Taling Pling 溫室泰菜、凌晨 4 點宵夜泰菜與 24H 烘焙飛行甜點店。</p>
         </div>
         <span class="quick-cat-link">前往延伸備案分頁 →</span>
@@ -940,6 +955,409 @@ function openSpaLightboxModal(startIndex = 0) {
   });
 
   const thumbsEl = document.getElementById('modal-spa-thumbs');
+  const activeModalThumb = thumbsEl?.querySelector('.modal-thumb.active');
+  scrollItemIntoViewIfOut(thumbsEl, activeModalThumb, 16);
+  modal.classList.remove('hidden');
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+// =========================================
+// 1C. 渲染 TAB 3: Supanniga Eating Room Thonglor 餐廳預約與 2026 完整菜單專區
+// =========================================
+function updateDiningMenuInPlace() {
+  const pages = diningBookingInfo.menuPages;
+  const totalPages = pages.length;
+  const idx = state.diningMenuIndex;
+  const current = pages[idx] || pages[0];
+
+  const mainImg = document.getElementById('dining-main-img');
+  if (mainImg) {
+    mainImg.src = current.url;
+    mainImg.alt = current.caption;
+    mainImg.setAttribute('data-open-dining-lightbox', String(idx));
+  }
+
+  const passThumb = document.getElementById('dining-pass-thumb-box');
+  const passImg = document.getElementById('dining-pass-thumb-img');
+  if (passThumb) passThumb.setAttribute('data-open-dining-lightbox', String(idx));
+  if (passImg) passImg.src = current.url;
+
+  const mainTag = document.getElementById('dining-main-tag');
+  if (mainTag) {
+    mainTag.textContent = `📖 ${current.tag} (${idx + 1} / ${totalPages})`;
+  }
+
+  const mainCaption = document.getElementById('dining-main-caption');
+  if (mainCaption) {
+    mainCaption.textContent = current.caption;
+  }
+
+  const thumbStrip = document.getElementById('dining-thumb-strip');
+  if (thumbStrip) {
+    thumbStrip.querySelectorAll('.hotel-thumb-item').forEach((el, i) => {
+      el.classList.toggle('active', i === idx);
+    });
+    const activeThumb = thumbStrip.querySelector('.hotel-thumb-item.active');
+    scrollItemIntoViewIfOut(thumbStrip, activeThumb, 16);
+  }
+
+  const prevUrl = pages[(idx - 1 + totalPages) % totalPages]?.url;
+  const nextUrl = pages[(idx + 1) % totalPages]?.url;
+  preloadImages([prevUrl, nextUrl]);
+}
+
+function renderDiningBookingSection() {
+  const mount = document.getElementById('dining-booking-mount');
+  if (!mount) return;
+
+  const pages = diningBookingInfo.menuPages;
+  const totalPages = pages.length;
+  const current = pages[state.diningMenuIndex] || pages[0];
+
+  const filteredMenuPages = pages
+    .map((item, index) => ({ ...item, originalIndex: index }))
+    .filter((item) => state.diningMenuFilter === 'all' || item.group === state.diningMenuFilter);
+
+  mount.innerHTML = `
+    <div class="section-intro-bar">
+      <div>
+        <span class="section-eyebrow">DINING RESERVATION CONFIRMED・SAT, DEC 19, 2026 AT 2:00 PM</span>
+        <h2 class="section-heading">🍴 餐廳預約資訊：${diningBookingInfo.restaurantName}</h2>
+        <p class="section-desc">已完成 12/19 (六) 下午 2:00 PM 米其林午宴訂位！完美銜接 13:45 結束的 Let's Relax SPA，下方已完整擷取內建 2026 最新 40 頁官方高畫質菜單圖輯。</p>
+      </div>
+    </div>
+
+    <!-- 專屬餐廳訂位憑證卡 -->
+    <div class="stay-pass-banner" style="margin-bottom: 26px;">
+      <div class="stay-pass-left">
+        <div class="stay-pass-thumb" id="dining-pass-thumb-box" data-open-dining-lightbox="${state.diningMenuIndex}">
+          <img id="dining-pass-thumb-img" src="${current.url}" alt="${diningBookingInfo.restaurantName}" />
+          <span class="thumb-badge">已預約餐廳</span>
+        </div>
+        <div class="stay-pass-info">
+          <div class="stay-pass-label">RESTAURANT RESERVATION・餐廳訂位憑證</div>
+          <h3 class="stay-pass-hotel">${diningBookingInfo.restaurantName}</h3>
+          <div class="stay-pass-room">
+            <span class="room-highlight">${diningBookingInfo.awardBadge}</span>
+            <span class="room-divider">｜</span>
+            <span>📍 ${diningBookingInfo.area}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stay-pass-dates">
+        <div class="date-box">
+          <span class="date-label">DATE 預約日期</span>
+          <strong class="date-value">${diningBookingInfo.bookingDate} <small>(${diningBookingInfo.bookingDay})</small></strong>
+          <span class="date-sub">Dec 19, 2026</span>
+        </div>
+        <div class="date-arrow">
+          <span class="nights-pill">SPA 後無縫銜接</span>
+          <div class="arrow-line"></div>
+        </div>
+        <div class="date-box">
+          <span class="date-label">TIME 訂位時間</span>
+          <strong class="date-value">2:00 <small>PM</small></strong>
+          <span class="date-sub">14:00 午宴時段</span>
+        </div>
+      </div>
+
+      <div class="stay-pass-actions">
+        <a href="${diningBookingInfo.menuPdfUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+          📄 官方菜單 PDF
+        </a>
+        <a href="${diningBookingInfo.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">
+          📍 Google Maps
+        </a>
+      </div>
+    </div>
+
+    <!-- 餐廳資訊 ＆ 2026 官方菜單即時翻頁器 -->
+    <div class="hotel-showcase-card">
+      <div class="hotel-hero-grid">
+        <!-- 左側：A4 直式無裁切高畫質菜單翻頁舞台 -->
+        <div class="hotel-gallery-stage">
+          <div class="hotel-main-photo-wrap menu-portrait-stage">
+            <img
+              id="dining-main-img"
+              src="${current.url}"
+              alt="${current.caption}"
+              data-open-dining-lightbox="${state.diningMenuIndex}"
+              style="cursor: zoom-in;"
+              title="點擊開啟全螢幕高畫質菜單放大檢視"
+            />
+            <span class="hotel-photo-tag" id="dining-main-tag">📖 ${current.tag} (${state.diningMenuIndex + 1} / ${totalPages})</span>
+            <button type="button" class="hotel-nav-arrow prev" id="dining-prev-btn" aria-label="上一頁菜單">‹</button>
+            <button type="button" class="hotel-nav-arrow next" id="dining-next-btn" aria-label="下一頁菜單">›</button>
+            <div class="hotel-photo-caption" id="dining-main-caption">${current.caption}</div>
+          </div>
+          <div class="hotel-thumb-strip" id="dining-thumb-strip">
+            ${pages
+              .map(
+                (item, idx) => `
+              <div class="hotel-thumb-item menu-thumb-portrait ${idx === state.diningMenuIndex ? 'active' : ''}" data-dining-menu-idx="${idx}" title="${item.caption}">
+                <img src="${item.url}" alt="${item.tag}" loading="lazy" />
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <!-- 右側：餐廳預約詳情與必點推薦 -->
+        <div class="hotel-details-pane">
+          <div>
+            <span class="hotel-pane-eyebrow">📕 MICHELIN SELECTED DINING・米其林入選預約午宴</span>
+            <h2 class="hotel-pane-title">${diningBookingInfo.restaurantName}</h2>
+            <p class="hotel-pane-thai">${diningBookingInfo.restaurantNameZh}</p>
+
+            <div class="room-spotlight-box">
+              <div class="room-spotlight-header">
+                <span class="room-spotlight-name">🗓️ ${diningBookingInfo.bookingDateFull}・${diningBookingInfo.bookingTime}</span>
+                <span class="room-spotlight-badge">14:00 已預約席次</span>
+              </div>
+              <div class="room-spotlight-meta">
+                <span>🚕 動線銜接：<strong>13:45 SPA 結束後搭 Grab 約 12–15 分鐘直達</strong></span>
+                <span>📖 內建菜單：<strong>2026 通羅店官方完整 40 頁高畫質菜單（點擊左圖可放大）</strong></span>
+                <span>💳 計價備註：<strong>${diningBookingInfo.priceNote}</strong></span>
+              </div>
+            </div>
+
+            <p class="hotel-desc-text">${diningBookingInfo.description}</p>
+
+            <div class="hotel-address-box">
+              <strong>📍 餐廳地址：</strong>${diningBookingInfo.address}<br/>
+              <strong>🚆 空鐵交通：</strong>${diningBookingInfo.btsAccess}<br/>
+              <strong>🚕 前一站出發：</strong>${diningBookingInfo.distanceFromSpa}<br/>
+              <strong>🕒 營業時間：</strong>${diningBookingInfo.openingHours}｜<strong>☎️ 電話：</strong>${diningBookingInfo.phone}
+            </div>
+          </div>
+
+          <div class="hotel-action-row">
+            <a href="${diningBookingInfo.officialWebsiteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
+              🌐 Supanniga 官方網站
+            </a>
+            <a href="${diningBookingInfo.menuPdfUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              📄 開啟 2026 菜單 PDF 原檔
+            </a>
+            <a href="${diningBookingInfo.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+              📍 Google Maps 導航
+            </a>
+            <button type="button" class="btn btn-outline" data-copy-text="${diningBookingInfo.grabSearch}">
+              🚕 複製店名叫 Grab
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下方：2026 菜單必點招牌菜色（含頁碼與價格）＆ 用餐攻略 -->
+      <div class="hotel-specs-section">
+        <h3 class="specs-section-title">✨ 2026 通羅店菜單必點招牌推薦（附對應頁碼與價格）</h3>
+        <div class="room-specs-grid">
+          ${diningBookingInfo.signatureDishes
+            .map(
+              (dish) => `
+            <div class="spec-item-card">
+              <div class="spec-icon">${dish.icon}</div>
+              <div>
+                <div class="spec-label">${dish.label}</div>
+                <div class="spec-value">${dish.value}</div>
+              </div>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+
+        <h3 class="specs-section-title">🍽️ 12/19 (六) 交通銜接與點餐黃金組合建議</h3>
+        <div class="facilities-grid">
+          ${diningBookingInfo.diningTips
+            .map(
+              (tip) => `
+            <div class="facility-card">
+              <h4>${tip.title}</h4>
+              <p>${tip.desc}</p>
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- 40 頁完整 2026 官方菜單截圖總覽專區（支援分類快選與點擊全螢幕放大） -->
+    <div class="section-intro-bar" style="margin-top: 36px;">
+      <div>
+        <span class="section-eyebrow">OFFICIAL 2026 MENU GALLERY・40 HIGH-RES PAGES</span>
+        <h2 class="section-heading">📖 Supanniga Thonglor 2026 官方完整菜單圖輯（共 ${totalPages} 頁）</h2>
+        <p class="section-desc">已將官方 PDF 完整轉為高解析無裁切圖片！可依料理類別快速篩選，點擊任一頁菜單即可開啟大圖燈箱看清楚每道菜色照片與泰銖價格。</p>
+      </div>
+      <div class="filter-pills" id="dining-menu-filter-pills">
+        <button class="filter-pill ${state.diningMenuFilter === 'all' ? 'active' : ''}" data-mfilter="all">全部菜單 (${totalPages})</button>
+        <button class="filter-pill ${state.diningMenuFilter === 'signature' ? 'active' : ''}" data-mfilter="signature">⭐ 米其林招牌＆蟹蝦海鮮 (6)</button>
+        <button class="filter-pill ${state.diningMenuFilter === 'appetizer' ? 'active' : ''}" data-mfilter="appetizer">🍊 開胃前菜・沙拉・沾醬 (6)</button>
+        <button class="filter-pill ${state.diningMenuFilter === 'main' ? 'active' : ''}" data-mfilter="main">🥘 咖哩・炭烤和牛・熱炒主食 (10)</button>
+        <button class="filter-pill ${state.diningMenuFilter === 'dessert_drink' ? 'active' : ''}" data-mfilter="dessert_drink">🥥 甜點・創意調酒・茶飲 (12)</button>
+        <button class="filter-pill ${state.diningMenuFilter === 'story' ? 'active' : ''}" data-mfilter="story">📖 封面與品牌故事 (6)</button>
+      </div>
+    </div>
+
+    <div class="menu-full-gallery-grid" id="dining-full-menu-grid">
+      ${filteredMenuPages
+        .map(
+          (item) => `
+        <div class="hotel-gallery-card" data-open-dining-lightbox="${item.originalIndex}">
+          <div class="hotel-gallery-img-wrap menu-card-img-wrap">
+            <img src="${item.url}" alt="${item.caption}" loading="lazy" />
+            <span class="hotel-gallery-num">P.${String(item.page).padStart(2, '0')}</span>
+            <span class="hotel-gallery-tag">${item.tag}</span>
+          </div>
+          <div class="hotel-gallery-card-caption">${item.caption}</div>
+        </div>
+      `
+        )
+        .join('')}
+    </div>
+  `;
+
+  document.getElementById('dining-prev-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    state.diningMenuIndex = (state.diningMenuIndex - 1 + totalPages) % totalPages;
+    updateDiningMenuInPlace();
+  });
+
+  document.getElementById('dining-next-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    state.diningMenuIndex = (state.diningMenuIndex + 1) % totalPages;
+    updateDiningMenuInPlace();
+  });
+
+  mount.querySelectorAll('[data-dining-menu-idx]').forEach((thumb) => {
+    thumb.addEventListener('click', () => {
+      state.diningMenuIndex = Number(thumb.getAttribute('data-dining-menu-idx'));
+      updateDiningMenuInPlace();
+    });
+  });
+
+  mount.querySelectorAll('[data-mfilter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.diningMenuFilter = btn.getAttribute('data-mfilter') || 'all';
+      mount.querySelectorAll('[data-mfilter]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-mfilter') === state.diningMenuFilter);
+      });
+      const gridEl = document.getElementById('dining-full-menu-grid');
+      if (gridEl) {
+        const nextFiltered = pages
+          .map((item, index) => ({ ...item, originalIndex: index }))
+          .filter((item) => state.diningMenuFilter === 'all' || item.group === state.diningMenuFilter);
+        gridEl.innerHTML = nextFiltered
+          .map(
+            (item) => `
+          <div class="hotel-gallery-card" data-open-dining-lightbox="${item.originalIndex}">
+            <div class="hotel-gallery-img-wrap menu-card-img-wrap">
+              <img src="${item.url}" alt="${item.caption}" loading="lazy" />
+              <span class="hotel-gallery-num">P.${String(item.page).padStart(2, '0')}</span>
+              <span class="hotel-gallery-tag">${item.tag}</span>
+            </div>
+            <div class="hotel-gallery-card-caption">${item.caption}</div>
+          </div>
+        `
+          )
+          .join('');
+      }
+    });
+  });
+
+  mount.addEventListener('click', (e) => {
+    const lightboxTrigger = e.target.closest('[data-open-dining-lightbox]');
+    if (lightboxTrigger) {
+      const idx = Number(lightboxTrigger.getAttribute('data-open-dining-lightbox'));
+      openDiningMenuLightboxModal(idx);
+    }
+  });
+}
+
+function openDiningMenuLightboxModal(startIndex = 0) {
+  let currentIdx = startIndex;
+  const pages = diningBookingInfo.menuPages;
+  const total = pages.length;
+  const modal = document.getElementById('detail-modal');
+  const mount = document.getElementById('modal-body-mount');
+  if (!modal || !mount) return;
+
+  const pageItem = pages[currentIdx] || pages[0];
+  mount.innerHTML = `
+    <div class="modal-gallery-main modal-menu-portrait">
+      <img id="modal-dining-img" src="${pageItem.url}" alt="${pageItem.caption}" />
+      <button type="button" class="hotel-nav-arrow prev" id="modal-dining-prev" aria-label="上一頁">‹</button>
+      <button type="button" class="hotel-nav-arrow next" id="modal-dining-next" aria-label="下一頁">›</button>
+      <span class="hotel-photo-tag" id="modal-dining-tag">📖 ${pageItem.tag} (${currentIdx + 1} / ${total})</span>
+    </div>
+    <div class="modal-thumbs" id="modal-dining-thumbs">
+      ${pages
+        .map(
+          (item, idx) => `
+        <div class="modal-thumb ${idx === currentIdx ? 'active' : ''}" data-modal-didx="${idx}" style="flex-shrink:0;width:50px;height:70px;">
+          <img src="${item.url}" alt="${item.tag}" loading="lazy" />
+        </div>
+      `
+        )
+        .join('')}
+    </div>
+    <div class="modal-content-pad">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h3 id="modal-title" class="venue-title" style="font-size:1.18rem;margin-bottom:4px;">${pageItem.caption}</h3>
+          <p class="venue-subtitle" style="margin-bottom:0;">${diningBookingInfo.restaurantName} — 預約時段：${diningBookingInfo.bookingDateFull}, ${diningBookingInfo.bookingTime}</p>
+        </div>
+        <a href="${diningBookingInfo.menuPdfUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          📄 開啟原始 PDF
+        </a>
+      </div>
+    </div>
+  `;
+
+  const updateModalInPlace = () => {
+    const p = pages[currentIdx] || pages[0];
+    const imgEl = document.getElementById('modal-dining-img');
+    const tagEl = document.getElementById('modal-dining-tag');
+    const titleEl = document.getElementById('modal-title');
+    const thumbsEl = document.getElementById('modal-dining-thumbs');
+    if (imgEl) {
+      imgEl.src = p.url;
+      imgEl.alt = p.caption;
+    }
+    if (tagEl) tagEl.textContent = `📖 ${p.tag} (${currentIdx + 1} / ${total})`;
+    if (titleEl) titleEl.textContent = p.caption;
+    if (thumbsEl) {
+      thumbsEl.querySelectorAll('.modal-thumb').forEach((t, i) => {
+        t.classList.toggle('active', i === currentIdx);
+      });
+      const activeThumb = thumbsEl.querySelector('.modal-thumb.active');
+      scrollItemIntoViewIfOut(thumbsEl, activeThumb, 16);
+    }
+    state.diningMenuIndex = currentIdx;
+    updateDiningMenuInPlace();
+  };
+
+  mount.querySelector('#modal-dining-prev')?.addEventListener('click', () => {
+    currentIdx = (currentIdx - 1 + total) % total;
+    updateModalInPlace();
+  });
+
+  mount.querySelector('#modal-dining-next')?.addEventListener('click', () => {
+    currentIdx = (currentIdx + 1 + total) % total;
+    updateModalInPlace();
+  });
+
+  mount.querySelectorAll('[data-modal-didx]').forEach((t) => {
+    t.addEventListener('click', () => {
+      currentIdx = Number(t.getAttribute('data-modal-didx'));
+      updateModalInPlace();
+    });
+  });
+
+  const thumbsEl = document.getElementById('modal-dining-thumbs');
   const activeModalThumb = thumbsEl?.querySelector('.modal-thumb.active');
   scrollItemIntoViewIfOut(thumbsEl, activeModalThumb, 16);
   modal.classList.remove('hidden');
@@ -1499,6 +1917,24 @@ function matchesQuery(item, q) {
   return hay.includes(q.toLowerCase());
 }
 
+function matchesDiningBooking(q) {
+  if (!q) return false;
+  const hay = [
+    diningBookingInfo.restaurantName,
+    diningBookingInfo.restaurantNameZh,
+    diningBookingInfo.awardBadge,
+    diningBookingInfo.bookingDateFull,
+    diningBookingInfo.bookingTime,
+    diningBookingInfo.area,
+    diningBookingInfo.description,
+    ...diningBookingInfo.signatureDishes.map((d) => `${d.label} ${d.value}`),
+    ...diningBookingInfo.menuPages.map((p) => `${p.tag} ${p.caption}`)
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+  return hay.includes(q.toLowerCase());
+}
 function matchesSpaBooking(q) {
   if (!q) return false;
   const hay = [
@@ -1715,7 +2151,8 @@ function handleGlobalSearch(query) {
   if (trimmed) {
     const venueMatches = getAllPrimaryVenues().filter((v) => matchesQuery(v, trimmed)).length;
     const spaMatched = matchesSpaBooking(trimmed);
-    const total = venueMatches + (spaMatched ? 1 : 0);
+    const diningMatched = matchesDiningBooking(trimmed);
+    const total = venueMatches + (spaMatched ? 1 : 0) + (diningMatched ? 1 : 0);
 
     statusBar?.classList.remove('hidden');
     if (keywordDisplay) keywordDisplay.textContent = trimmed;
@@ -1723,6 +2160,7 @@ function handleGlobalSearch(query) {
 
     document.getElementById('tab-hotel')?.classList.remove('active');
     document.getElementById('tab-spa')?.classList.toggle('active', spaMatched);
+    document.getElementById('tab-dining')?.classList.toggle('active', diningMatched);
     document.getElementById('tab-michelin')?.classList.add('active');
     document.getElementById('tab-cannabis')?.classList.add('active');
     document.getElementById('tab-extended')?.classList.add('active');
@@ -1900,11 +2338,16 @@ function initApp() {
   sanitizeSavedIds();
   renderHotelSection();
   renderSpaBookingSection();
+  renderDiningBookingSection();
   renderWarnings();
   renderAllGrids();
 
   const initialHash = window.location.hash.replace('#', '');
-  if (['tab-hotel', 'tab-spa', 'tab-michelin', 'tab-cannabis', 'tab-extended', 'tab-saved'].includes(initialHash)) {
+  if (
+    ['tab-hotel', 'tab-spa', 'tab-dining', 'tab-michelin', 'tab-cannabis', 'tab-extended', 'tab-saved'].includes(
+      initialHash
+    )
+  ) {
     switchTab(initialHash);
   }
 
@@ -2144,6 +2587,16 @@ function initApp() {
         const delta = e.key === 'ArrowRight' ? 1 : -1;
         state.spaPhotoIndex = (state.spaPhotoIndex + delta + total) % total;
         updateSpaPhotoInPlace();
+      }
+      return;
+    }
+
+    if (state.activeTab === 'tab-dining') {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        const total = diningBookingInfo.menuPages.length;
+        const delta = e.key === 'ArrowRight' ? 1 : -1;
+        state.diningMenuIndex = (state.diningMenuIndex + delta + total) % total;
+        updateDiningMenuInPlace();
       }
       return;
     }

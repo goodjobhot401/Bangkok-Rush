@@ -763,6 +763,40 @@ body {
   gap: 18px;
 }
 
+/* Supanniga A4 直式菜單無裁切主預覽框與 40 頁完整菜單網格 */
+.hotel-main-photo-wrap.menu-portrait-stage {
+  aspect-ratio: 4 / 4.4;
+  background: radial-gradient(circle at center, #183033 0%, #0a1416 100%);
+}
+
+.hotel-main-photo-wrap.menu-portrait-stage img {
+  object-fit: contain;
+  padding: 10px 0 38px;
+}
+
+.hotel-thumb-item.menu-thumb-portrait {
+  width: 56px;
+  height: 78px;
+  aspect-ratio: 210 / 297;
+}
+
+.menu-full-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 18px;
+}
+
+.hotel-gallery-img-wrap.menu-card-img-wrap {
+  aspect-ratio: 210 / 297;
+  background: #0d181a;
+}
+
+.modal-gallery-main.modal-menu-portrait {
+  aspect-ratio: auto;
+  height: 76vh;
+  max-height: 78vh;
+}
+
 .hotel-gallery-card {
   background: var(--bg-card);
   border: 1px solid var(--border-light);
